@@ -1,0 +1,24 @@
+\begin{table}[!tbp]
+\centering
+\caption{Computational cost on one workstation (NVIDIA RTX~3080 GPU, 24-thread CPU).}
+\label{tab:compute}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitcol{\begin{tabular}{@{}p{2.6cm}llp{2.4cm}@{}}
+\hline
+Task & Median & p95 or size & Note\\
+\hline
+Reactive and forecast baselines & $0.69$~s & $0.80$~s & per window and step, amortized over a GPU batch\\
+Planner with Base, Acc-head, DFL-head & $0.68$~s & $1.39$~s & per window and step, amortized over a GPU batch\\
+CVaR planner (DFL+CVaR) & $0.52$~s & $1.98$~s & per window and step, amortized over a GPU batch\\
+Oracle MILP, 1 thread & 60~s limit & gap 0.01\% & per step; median MILP gap shown\\
+Acc-head training, one run & $12$ to $174$~s & 400 steps & CPU\\
+DFL-head training, one run & $2.0$ to $8.8$~h & 50 steps & CPU, LP relaxation per instance\\
+\hline
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Planner times are the wall time of the planning call, divided by the windows of a GPU batch and by its 95 calls per window; for Reactive and the baselines this is mostly fixed overhead of the batch. Head run times are wall times of one trial and seed; runs on folds 4 and 2 shared the CPU with other jobs, which explains the range. 
+% source: results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log
+\end{minipage}
+\end{table}

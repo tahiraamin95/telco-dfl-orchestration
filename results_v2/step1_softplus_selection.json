@@ -1,0 +1,45 @@
+{
+ "seed": 8,
+ "n_inst": 64,
+ "scale": 184.96148062500015,
+ "grid": [
+  0.03,
+  0.1,
+  0.3
+ ],
+ "per_T": {
+  "0.03": {
+   "T": 5.548844418750004,
+   "share_decreased": 0.640625,
+   "share_increased": 0.359375,
+   "median_change": -1.3344180623194752,
+   "mean_change": 0.3371335980771787,
+   "median_relaxed_regret": 6.770014944094257,
+   "median_solve_s": 130.79498159885406,
+   "ipm_fallbacks": 65
+  },
+  "0.1": {
+   "T": 18.496148062500016,
+   "share_decreased": 0.65625,
+   "share_increased": 0.34375,
+   "median_change": -1.3330774996046912,
+   "mean_change": 0.20974875203531357,
+   "median_relaxed_regret": 3.979000322762708,
+   "median_solve_s": 129.64867627620697,
+   "ipm_fallbacks": 73
+  },
+  "0.3": {
+   "T": 55.48844418750004,
+   "share_decreased": 0.609375,
+   "share_increased": 0.390625,
+   "median_change": -0.9894150964364368,
+   "mean_change": -0.6909806528135027,
+   "median_relaxed_regret": -5.033106988163411,
+   "median_solve_s": 129.79952466487885,
+   "ipm_fallbacks": 78
+  }
+ },
+ "chosen_t_rel": 0.1,
+ "chosen_T": 18.496148062500016,
+ "median_exact_regret_before": 6.6705421968568
+}

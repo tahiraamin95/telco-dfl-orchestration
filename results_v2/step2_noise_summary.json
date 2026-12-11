@@ -1,0 +1,18 @@
+{
+ "n_windows": 26,
+ "endpoint_pooled": {
+  "a": 0.358073713892012,
+  "b": 0.3580919248647124,
+  "c": 0.358073713892012
+ },
+ "rel_diff_seed1_vs_seed0": 5.085816689110771e-05,
+ "rel_diff_repeat_seed0": 0.0,
+ "bitwise_repeat": true,
+ "per_window_rel_diff_median": 0.00033290971006660214,
+ "per_window_rel_diff_max": 0.0010840924961252492,
+ "slo_seed0": 0.9921438121198142,
+ "slo_seed1": 0.992160334177317,
+ "cost_rel_diff": 0.00026391664965134064,
+ "plan_time_s_per_lane_step": 1.3712170626953064,
+ "rule_R3": false
+}

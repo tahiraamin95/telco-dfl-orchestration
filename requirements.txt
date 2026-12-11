@@ -1,0 +1,12 @@
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scipy==1.17.1
+torch==2.11.0
+chronos-forecasting==2.3.2
+transformers==5.25.1
+lightgbm==4.7.0
+highspy==1.16.1
+matplotlib==3.11.2
+psutil==7.2.2
+requests==2.34.2

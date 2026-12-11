@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\caption{Ablation study. Each row changes one component and keeps everything else equal. Entries are percentage changes of the changed system against the stated reference (SLO compliance in percentage points), pooled over the three test days, with 95\% intervals where available.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\hline
+Change & Reference & Energy per 1{,}000 & Grid energy per 1{,}000 & SLO compl. (pp) & Total cost & Starts\\
+\hline
+(1) No forecast: Reactive instead of Base & Base, tuned & $+9.3$ & $+13.2$ & $-0.02$ & $+9.2$ & $-31.3$\\
+(2a) Start-up awareness off, Base & Base, aware & $+1.2$ [$0.5$, $1.6$] & $+0.9$$^{b}$ & $-0.09$$^{b}$ & $+5.7$$^{b}$ & $+104$ [$99$, $110$]\\
+(2b) Start-up awareness off, DFL-head & DFL-head, aware & $+0.6$ [$0.3$, $1.0$] & $+0.6$$^{b}$ & $-0.06$$^{b}$ & $+3.6$$^{b}$ & $+89$ [$81$, $99$]\\
+(3) Acc-head instead of DFL-head & DFL-head, matched & $+0.2$ [$-0.3$, $0.8$] & $+0.2$ & matched & $+0.8$ [$0.2$, $1.6$] & $-4.4$\\
+(4) CVaR planner added: DFL+CVaR & DFL-head, matched & $+0.4$ [$0.2$, $0.6$] & $+0.3$ & matched & $+0.7$ [$0.1$, $1.1$] & $+1.3$\\
+(5) Perfect forecasts: Oracle & Base, matched & $-3.5$ [$-4.6$, $-2.4$] & $-4.0$ & 99.15\% & $-10.2$ & $+1.0$\\
+% Future rows (not run): solar-unaware routing; perfect demand forecast only; perfect PV forecast only.
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Row 1 compares both methods at their tuned margins and is descriptive; its reference is Base, so Reactive uses 9.3\% more energy than Base, which is the same gap as Base using 8.5\% less than Reactive ($1/(1-0.085)\approx1.093$). Rows 2a and 2b compare energy and starts at the matched level; $^{b}$grid energy, SLO compliance and total cost are at equal margin 0 instead, because the ablation ran only margins $\{-0.1,0,0.1\}$. Rows 3 and 4 are at the matched level, where compliance is equal by construction. Row 5 compares the oracle, which has no safety margin, at the SLO compliance shown, against Base at the matched level. 
+% source: results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv
+\end{minipage}
+\end{table*}

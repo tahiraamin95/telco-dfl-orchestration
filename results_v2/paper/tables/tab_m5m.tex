@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\caption{Acc-head as fixed in advance and the matched Acc-head, side by side (pooled over the three test days). The matched Acc-head is trained and selected with the budget and rule of DFL-head.}
+\label{tab:m5m}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\hline
+& Acc-head, fixed in advance & Matched Acc-head (fairness check)\\
+\hline
+Acc-head energy at $\sigma^\ast$ (kWh per 1{,}000) & $0.3491$ & $0.3484$\\
+DFL-head vs Acc-head, energy (\%) & $-0.16$ [$-0.81$, $0.31$], $p=0.57$ & $+0.02$ [$-0.13$, $0.15$], $p=0.74$\\
+DFL-head vs Acc-head, SLO-violation term (\%) & $-10.8$ [$-15.2$, $-6.6$], $p<0.001$ & $-4.1$ [$-10.4$, $0.4$], $p=1.00$\\
+DFL-head vs Acc-head, total cost (\%) & $-0.8$ [$-1.6$, $-0.2$], $p=0.03$ & $-0.2$ [$-0.5$, $0.0$], $p=0.96$\\
+DFL+CVaR vs Acc-head, energy (\%) & $+0.20$ [$-0.50$, $0.64$], $p=0.51$ & $+0.38$ [$0.18$, $0.60$], $p=0.002$\\
+Acc-head: worst 5\% of steps, share of regret (\%) & $74$ & $54$\\
+Acc-head SLO compliance at margin $-0.05$ (\%) & $98.664$ & $98.996$\\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Same matched level, interpolation, bootstrap and Holm families as Table~\ref{tab:main} and Table~\ref{tab:secondary}; energy rows carry unadjusted $p$ values, cost-term rows Holm-adjusted ones. Worst-step shares are at each method's validation-tuned margin. 
+% source: original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv 
+\end{minipage}
+\end{table*}

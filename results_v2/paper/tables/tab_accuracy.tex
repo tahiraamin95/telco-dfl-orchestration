@@ -1,0 +1,28 @@
+\begin{table}[!tbp]
+\centering
+\caption{Forecast accuracy and decision quality per forecaster, averaged over the three test days at validation-tuned margins.}
+\label{tab:accuracy}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\fitcol{\begin{tabular}{@{}lrrrrr@{}}
+\hline
+& \multicolumn{2}{c}{Demand} & PV pinball & & \\
+Method & pinball & calib. & ($10^{-3}$) & Cost & Energy\\
+\hline
+Persistence & $0.744$ & $0.040$ & $27.4$ & $1997$ & $0.3600$\\
+LightGBM & $0.605$ & $0.178$ & $11.0$ & $1945$ & $0.3595$\\
+Zero-shot & $0.322$ & $0.043$ & $10.8$ & $1907$ & $0.3542$\\
+Base & $0.389$ & $0.068$ & $9.7$ & $1964$ & $0.3501$\\
+Acc-head & $0.399$ & $0.094$ & $9.8$ & $2019$ & $0.3471$\\
+DFL-head & $0.385$ & $0.077$ & $9.7$ & $1940$ & $0.3527$\\
+DFL+CVaR & $0.386$ & $0.074$ & $9.7$ & $1954$ & $0.3594$\\
+\hline
+Spearman $\rho$ with cost & $0.71$ & & $0.04$ & & \\
+\hline
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\columnwidth}\footnotesize
+Demand pinball loss is in the demand units of Section~\ref{sec:model}; PV pinball loss is in kWh per kWp over daylight steps. Calibration error is the mean absolute gap between nominal and observed quantile coverage. Cost is per window and energy is in kWh per 1{,}000 on-time requests. The rank correlations use seven methods and are descriptive. 
+% source: results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)
+\end{minipage}
+\end{table}

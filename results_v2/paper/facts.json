@@ -1,0 +1,1710 @@
+{
+ "A.M0.slo": {
+  "value": 99.31942566578144,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.e": {
+  "value": 0.3826319219509962,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.gr": {
+  "value": 0.2767993918206603,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.cost": {
+  "value": 2146.010499094578,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.cs": {
+  "value": 35.032416251920075,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.st": {
+  "value": 50.333333333333336,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M0.ev": {
+  "value": 30.982905982905983,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.slo": {
+  "value": 99.36841450934173,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.e": {
+  "value": 0.36003797614930777,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.gr": {
+  "value": 0.2558670381488778,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.cost": {
+  "value": 1997.286780720965,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.cs": {
+  "value": 32.72046983929609,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.st": {
+  "value": 76.38461538461539,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M1.ev": {
+  "value": 5.8760683760683765,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.slo": {
+  "value": 99.42035813775081,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.e": {
+  "value": 0.3594885608562877,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.gr": {
+  "value": 0.2517828696336071,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.cost": {
+  "value": 1945.1196512294853,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.cs": {
+  "value": 6.537916633865206,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.st": {
+  "value": 80.53846153846153,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M2.ev": {
+  "value": 0.8012820512820513,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.slo": {
+  "value": 99.41811478211432,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.e": {
+  "value": 0.35418357253332683,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.gr": {
+  "value": 0.24754001189192879,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.cost": {
+  "value": 1907.0371378919438,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.cs": {
+  "value": 3.3285852540441554,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.st": {
+  "value": 65.74358974358974,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M3.ev": {
+  "value": 1.3354700854700854,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.slo": {
+  "value": 99.33860840927434,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.e": {
+  "value": 0.3500650126779448,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.gr": {
+  "value": 0.24446946772119046,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.cost": {
+  "value": 1964.3782862610678,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.cs": {
+  "value": 85.80150634083786,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.st": {
+  "value": 73.3076923076923,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M4.ev": {
+  "value": 0.5341880341880342,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.slo": {
+  "value": 99.23348270283955,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.e": {
+  "value": 0.3470798319800365,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.gr": {
+  "value": 0.24204104114685063,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.cost": {
+  "value": 2018.8292654360405,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.cs": {
+  "value": 160.31261008354073,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.st": {
+  "value": 69.57692307692308,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M5.ev": {
+  "value": 1.7361111111111112,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.slo": {
+  "value": 99.3961301214571,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.e": {
+  "value": 0.3527116119951721,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.gr": {
+  "value": 0.24684217916126894,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.cost": {
+  "value": 1939.5441066217052,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.cs": {
+  "value": 41.79537914582608,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.st": {
+  "value": 77.23076923076923,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M6.ev": {
+  "value": 1.0683760683760684,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.slo": {
+  "value": 99.43059238121621,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.e": {
+  "value": 0.3594344326673658,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.gr": {
+  "value": 0.25237445765882316,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.cost": {
+  "value": 1953.911537682868,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.cs": {
+  "value": 12.492843857554659,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.st": {
+  "value": 81.67948717948718,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.M7.ev": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.slo": {
+  "value": 99.15415712924812,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.e": {
+  "value": 0.33632244060563093,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.gr": {
+  "value": 0.2334430788840007,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.cost": {
+  "value": 1802.6347947400188,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.cs": {
+  "value": 7.1424745520485935,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.st": {
+  "value": 73.1025641025641,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "A.OR.ev": {
+  "value": 5.0747863247863245,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "B.sigma.6": {
+  "value": 99.36551058352514,
+  "source": "estimability.csv"
+ },
+ "B.sigma.4": {
+  "value": 99.09706831918076,
+  "source": "estimability.csv"
+ },
+ "B.sigma.2": {
+  "value": 99.36059510530562,
+  "source": "estimability.csv"
+ },
+ "B.fold_6.M4": {
+  "value": 0.36965992643200696,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M4": {
+  "value": 0.3450914117096487,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M4": {
+  "value": 0.33078955262766735,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M4": {
+  "value": 0.34851363025644105,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M5": {
+  "value": 0.36976502215032403,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M5": {
+  "value": 0.3437848334644674,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M5": {
+  "value": 0.3336660803123575,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M5": {
+  "value": 0.349071978642383,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6": {
+  "value": 0.36987204771713234,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6": {
+  "value": 0.34495339414340775,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6": {
+  "value": 0.33066785262593856,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6": {
+  "value": 0.3484977648288263,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7": {
+  "value": 0.3719953135652426,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7": {
+  "value": 0.34560024741723816,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7": {
+  "value": 0.33171091543075665,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7": {
+  "value": 0.3497688254710791,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M5": {
+  "value": 0.02894421061946612,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M5.lo": {
+  "value": -0.08990764344303119,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M5.hi": {
+  "value": 0.1454746024870503,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M5.p": {
+  "value": 0.6266,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M5": {
+  "value": 0.33991048039096017,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M5.lo": {
+  "value": 0.2394825381857519,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M5.hi": {
+  "value": 0.4191734583030203,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M5.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M5": {
+  "value": -0.898571315253917,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M5.lo": {
+  "value": -1.0904520608624257,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M5.hi": {
+  "value": -0.7259531577481602,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M5.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M5": {
+  "value": -0.16449725234032098,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M5.lo": {
+  "value": -0.8123938948262441,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M5.hi": {
+  "value": 0.3051500546730904,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M5.p": {
+  "value": 0.5708,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.MDE": {
+  "value": 0.16822843926317715,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched) (MDE = 2.80 x CI half-width / 1.96)"
+ },
+ "B.fold_4.MDE": {
+  "value": 0.1284256717053827,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched) (MDE = 2.80 x CI half-width / 1.96)"
+ },
+ "B.fold_2.MDE": {
+  "value": 0.26050852451406753,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched) (MDE = 2.80 x CI half-width / 1.96)"
+ },
+ "B.pooled_6_4_2.MDE": {
+  "value": 0.7987122125095394,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched) (MDE = 2.80 x CI half-width / 1.96)"
+ },
+ "B.fold_6.M6-M4": {
+  "value": 0.0573828186281354,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M4.lo": {
+  "value": -0.07839002788405056,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M4.hi": {
+  "value": 0.18406460276737868,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M6-M4.p": {
+  "value": 0.3922,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M4": {
+  "value": -0.039994494663650994,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M4.lo": {
+  "value": -0.10359241898074707,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M4.hi": {
+  "value": 0.03465173549299421,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M6-M4.p": {
+  "value": 0.2484,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M4": {
+  "value": -0.03679076342104739,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M4.lo": {
+  "value": -0.2462806504110585,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M4.hi": {
+  "value": 0.14962761412361003,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M6-M4.p": {
+  "value": 0.7556,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M4": {
+  "value": -0.004552311943468816,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M4.lo": {
+  "value": -0.12306871893397398,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M4.hi": {
+  "value": 0.11589740876633364,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M6-M4.p": {
+  "value": 0.924,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M5-M4": {
+  "value": 0.028430379059874285,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M5-M4.lo": {
+  "value": -0.033632506599074824,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M5-M4.hi": {
+  "value": 0.08257339133278438,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M5-M4.p": {
+  "value": 0.338,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M5-M4": {
+  "value": -0.37861801274863055,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M5-M4.lo": {
+  "value": -0.46787977105558903,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M5-M4.hi": {
+  "value": -0.2504202036070202,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M5-M4.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M5-M4": {
+  "value": 0.8695944783745755,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M5-M4.lo": {
+  "value": 0.6857610122175581,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M5-M4.hi": {
+  "value": 1.0902712028528987,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M5-M4.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M5-M4": {
+  "value": 0.16020847894272916,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M5-M4.lo": {
+  "value": -0.33922464127969726,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M5-M4.hi": {
+  "value": 0.7779384399176646,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M5-M4.p": {
+  "value": 0.5762,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M6": {
+  "value": 0.5740541522981221,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M6.lo": {
+  "value": 0.44117435422173096,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M6.hi": {
+  "value": 0.7163860655728724,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M6.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M6": {
+  "value": 0.18751903440077147,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M6.lo": {
+  "value": 0.1071407028420934,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M6.hi": {
+  "value": 0.26804476049957265,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M6.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M6": {
+  "value": 0.3154412491370997,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M6.lo": {
+  "value": 0.1357002462645622,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M6.hi": {
+  "value": 0.4753772562992299,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M6.p": {
+  "value": 0.001,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M6": {
+  "value": 0.3647256225236242,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M6.lo": {
+  "value": 0.16790728044943481,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M6.hi": {
+  "value": 0.6104493405950507,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M6.p": {
+  "value": 0.0002,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M5": {
+  "value": 0.6031645183604991,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M5.lo": {
+  "value": 0.5456197211703179,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M5.hi": {
+  "value": 0.6630104770335914,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_6.M7-M5.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M5": {
+  "value": 0.5280669116423877,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M5.lo": {
+  "value": 0.3896551838784775,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M5.hi": {
+  "value": 0.6345863422968724,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_4.M7-M5.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M5": {
+  "value": -0.5859645306980419,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M5.lo": {
+  "value": -0.815918289864842,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M5.hi": {
+  "value": -0.40638358233980076,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.fold_2.M7-M5.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M5": {
+  "value": 0.19962840655567074,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M5.lo": {
+  "value": -0.49958003506288395,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M5.hi": {
+  "value": 0.6420910545180294,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "B.pooled_6_4_2.M7-M5.p": {
+  "value": 0.5132,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)"
+ },
+ "C.M6-M5.endpoint": {
+  "value": -0.16449725234032098,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.endpoint.lo": {
+  "value": -0.8123938948262441,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.endpoint.hi": {
+  "value": 0.3051500546730904,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.endpoint.p": {
+  "value": 0.5708,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.endpoint": {
+  "value": 0.19962840655567074,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.endpoint.lo": {
+  "value": -0.49958003506288395,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.endpoint.hi": {
+  "value": 0.6420910545180294,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.endpoint.p": {
+  "value": 0.5132,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.grid_kwh_per_1k": {
+  "value": -0.15895648122692094,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.grid_kwh_per_1k.lo": {
+  "value": -0.9594840062152484,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.grid_kwh_per_1k.hi": {
+  "value": 0.4276729489293406,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.grid_kwh_per_1k.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.grid_kwh_per_1k": {
+  "value": 0.1813040019231506,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.grid_kwh_per_1k.lo": {
+  "value": -0.7554094728526879,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.grid_kwh_per_1k.hi": {
+  "value": 0.7815759129055998,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.grid_kwh_per_1k.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_energy": {
+  "value": -0.11468876234937246,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_energy.lo": {
+  "value": -0.7345400017040202,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_energy.hi": {
+  "value": 0.3684396099296658,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_energy.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_energy": {
+  "value": 0.23082334018337453,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_energy.lo": {
+  "value": -0.4520476711642242,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_energy.hi": {
+  "value": 0.6580261211380197,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_energy.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_grid": {
+  "value": -0.09546417417203011,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_grid.lo": {
+  "value": -0.8631618345327444,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_grid.hi": {
+  "value": 0.5127834127463053,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_grid.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_grid": {
+  "value": 0.21777944719519335,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_grid.lo": {
+  "value": -0.6798047357986224,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_grid.hi": {
+  "value": 0.7499435727599839,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_grid.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_slo": {
+  "value": -10.760169033054199,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_slo.lo": {
+  "value": -15.22413264872842,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_slo.hi": {
+  "value": -6.585409313776812,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_slo.p": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_slo": {
+  "value": -5.69693774383104,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_slo.lo": {
+  "value": -13.29029311061904,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_slo.hi": {
+  "value": 0.15038405023574716,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_slo.p": {
+  "value": 0.46399999999999997,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_start": {
+  "value": 4.6322951523741915,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_start.lo": {
+  "value": -0.7657766436046158,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_start.hi": {
+  "value": 9.322011420609098,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.c_start.p": {
+  "value": 0.8939999999999999,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_start": {
+  "value": 5.992984861140097,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_start.lo": {
+  "value": 0.7695841278629952,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_start.hi": {
+  "value": 11.141773475227849,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.c_start.p": {
+  "value": 0.2808,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.cost": {
+  "value": -0.8216385468559372,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.cost.lo": {
+  "value": -1.608611885560036,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.cost.hi": {
+  "value": -0.22303306384208726,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.cost.p": {
+  "value": 0.033,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.cost": {
+  "value": -0.17550436376884093,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.cost.lo": {
+  "value": -1.501864902164552,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.cost.hi": {
+  "value": 0.6695683301349697,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.cost.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.replica_starts": {
+  "value": 4.632295152374204,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.replica_starts.lo": {
+  "value": -0.7657766436046507,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.replica_starts.hi": {
+  "value": 9.322011420609112,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.replica_starts.p": {
+  "value": 0.8939999999999999,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.replica_starts": {
+  "value": 5.9929848611400915,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.replica_starts.lo": {
+  "value": 0.7695841278629955,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.replica_starts.hi": {
+  "value": 11.141773475227827,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.replica_starts.p": {
+  "value": 0.2808,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.gpu_hours": {
+  "value": -0.35771378541165255,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.gpu_hours.lo": {
+  "value": -1.7250423304522609,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.gpu_hours.hi": {
+  "value": 0.7708624109742895,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.gpu_hours.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.gpu_hours": {
+  "value": 0.676770067417628,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.gpu_hours.lo": {
+  "value": -0.9712476800665251,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.gpu_hours.hi": {
+  "value": 1.7432791637169938,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.gpu_hours.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_used_kwh": {
+  "value": -0.15984302546501514,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_used_kwh.lo": {
+  "value": -0.4628804275313143,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_used_kwh.hi": {
+  "value": 0.059194191577135326,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_used_kwh.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_used_kwh": {
+  "value": 0.26146053098323707,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_used_kwh.lo": {
+  "value": 0.0027248919475731308,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_used_kwh.hi": {
+  "value": 0.5207815527634267,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_used_kwh.p": {
+  "value": 0.46399999999999997,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_wasted_kwh": {
+  "value": 0.8803393639861654,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_wasted_kwh.lo": {
+  "value": -0.32601345484471206,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_wasted_kwh.hi": {
+  "value": 2.5493252520031073,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M6-M5.solar_wasted_kwh.p": {
+  "value": 1.0,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_wasted_kwh": {
+  "value": -1.440000255773561,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_wasted_kwh.lo": {
+  "value": -2.8682171123928875,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_wasted_kwh.hi": {
+  "value": -0.015007408906714845,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "C.M7-M5.solar_wasted_kwh.p": {
+  "value": 0.46399999999999997,
+  "source": "results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)"
+ },
+ "G.noforecast.e": {
+  "value": 9.303103164729155,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.noforecast.g": {
+  "value": 13.224524273248338,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.noforecast.slo_pp": {
+  "value": -0.01918274349290705,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.noforecast.cost": {
+  "value": 9.246295079916745,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.noforecast.st": {
+  "value": -31.33962924099335,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.e": {
+  "value": 1.1671224432271095,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.e.lo": {
+  "value": 0.48886237515936865,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.e.hi": {
+  "value": 1.6409246112868026,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.st": {
+  "value": 104.0297035657906,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.g_m0": {
+  "value": 0.8869656875709673,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.slo_pp_m0": {
+  "value": -0.0900560442426257,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M4.cost_m0": {
+  "value": 5.686674639382935,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.e": {
+  "value": 0.5699023634250789,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.e.lo": {
+  "value": 0.290086899907218,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.e.hi": {
+  "value": 0.9739964466592721,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.st": {
+  "value": 89.23911804826263,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.g_m0": {
+  "value": 0.5990185529259928,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.slo_pp_m0": {
+  "value": -0.06165080142137569,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.unaware.M6.cost_m0": {
+  "value": 3.6480072878707177,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M6-M5.endpoint": {
+  "value": 0.16476829165281795,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M6-M5.grid_kwh_per_1k": {
+  "value": 0.15920955513353827,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M6-M5.cost": {
+  "value": 0.8284453733832989,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M6-M5.replica_starts": {
+  "value": -4.427213553547949,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M7-M6.endpoint": {
+  "value": 0.3647256225236242,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M7-M6.grid_kwh_per_1k": {
+  "value": 0.34080221035159003,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M7-M6.cost": {
+  "value": 0.6514870518327291,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.M7-M6.replica_starts": {
+  "value": 1.3004490695576716,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.oracle.e": {
+  "value": -3.4980524698100535,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.oracle.e.lo": {
+  "value": -4.624550206209967,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.oracle.e.hi": {
+  "value": -2.4446935581400875,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "G.oracle.cost": {
+  "value": -10.177309906821396,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; analysis_f6_4_2/comparisons.csv; savings_breakdown.csv"
+ },
+ "H.warm.M4.e": {
+  "value": -0.6960834850459621,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.warm.M4.st": {
+  "value": 18.278934072881235,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.warm.M6.e": {
+  "value": -0.7791707792765789,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.warm.M6.st": {
+  "value": 16.732843688363655,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv4.M6-M5": {
+  "value": 0.17651092580988548,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv4.M6-M5.lo": {
+  "value": 0.04017025217510669,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv4.M6-M5.hi": {
+  "value": 0.32742291353182335,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv2.M6-M5": {
+  "value": 0.2353679157068295,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv2.M6-M5.lo": {
+  "value": 0.07565644544908814,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.pv2.M6-M5.hi": {
+  "value": 0.40346836015162924,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.weather.high": {
+  "value": -0.26484703631022893,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.weather.mid": {
+  "value": -0.1563315083712659,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.weather.low": {
+  "value": -0.12094560959016154,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.noise.matched": {
+  "value": 0.05686075811990321,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.grid6.pooled_6_4_2": {
+  "value": 0.5933973219807569,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.grid6.fold_6": {
+  "value": 0.9262961952570438,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.lowest.pooled": {
+  "value": -0.7919036016860892,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "H.nopilot.orig": {
+  "value": -0.27008111883386093,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.lo": {
+  "value": -1.0095402389362411,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.hi": {
+  "value": 0.3918295119308933,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.p": {
+  "value": 0.5066,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.c_slo": {
+  "value": -9.253652211461858,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.c_slo.p_holm": {
+  "value": 0.0,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.cost": {
+  "value": -0.9864347385204747,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.orig.cost.p_holm": {
+  "value": 0.1342,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m": {
+  "value": 0.03792217507569215,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.lo": {
+  "value": -0.18000396977207717,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.hi": {
+  "value": 0.19758824550187198,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.p": {
+  "value": 0.6222,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.c_slo": {
+  "value": -4.278367519728738,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.c_slo.p_holm": {
+  "value": 0.8904000000000001,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.cost": {
+  "value": -0.27624960059043663,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "H.nopilot.m5m.cost.p_holm": {
+  "value": 0.8904000000000001,
+  "source": "results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2)"
+ },
+ "S.size.w_req": {
+  "value": 0.5442694444899088,
+  "source": "results_v2/paper/checks/sizing_check.json (scripts/v2/s11_sizing_check.py)"
+ },
+ "S.size.w_pre": {
+  "value": 1.0029387106461618,
+  "source": "results_v2/paper/checks/sizing_check.json (scripts/v2/s11_sizing_check.py)"
+ },
+ "S.size.pv": {
+  "value": 2.5761885216248004,
+  "source": "results_v2/paper/checks/sizing_check.json (scripts/v2/s11_sizing_check.py)"
+ },
+ "S.size.nmax_equal": {
+  "value": 1.0,
+  "source": "results_v2/paper/checks/sizing_check.json (scripts/v2/s11_sizing_check.py)"
+ },
+ "I.rho.demand_cost": {
+  "value": 0.7142857142857144,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.rho.pv_cost": {
+  "value": 0.03571428571428572,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.rho.demand_energy": {
+  "value": 0.39285714285714296,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M1.demand_pinball": {
+  "value": 0.7435768354076483,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M2.demand_pinball": {
+  "value": 0.6054473313657368,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M3.demand_pinball": {
+  "value": 0.3216675834874615,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M4.demand_pinball": {
+  "value": 0.389341956540969,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M5.demand_pinball": {
+  "value": 0.39874938142670174,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M6.demand_pinball": {
+  "value": 0.38538969708477905,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "I.M7.demand_pinball": {
+  "value": 0.38641728013244964,
+  "source": "results_v2/tables/final_accuracy_vs_decision.csv (mean over the three test days; validation-tuned margins)"
+ },
+ "J.plan.M0.median": {
+  "value": 0.6887980168848707,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.plan.M0.p95": {
+  "value": 0.7992724353417918,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.plan.M4.median": {
+  "value": 0.6825575642941292,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.plan.M4.p95": {
+  "value": 1.3943475900873965,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.plan.M7.median": {
+  "value": 0.5205288332805299,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.plan.M7.p95": {
+  "value": 1.9794799154787732,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.oracle.gap_median": {
+  "value": 0.009977330525894086,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.m5.max_s": {
+  "value": 174.0,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.m6.min_h": {
+  "value": 1.99,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "J.m6.max_h": {
+  "value": 8.758888888888889,
+  "source": "results_v2/ft/f{6,4,2}/closed_loop_test.csv (plan_time_s); oracle_test.csv; results_v2/logs/ft/*m5*.log, *m6*.log"
+ },
+ "T.M4vsM0ci.energy.point": {
+  "value": -8.514721937801218,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "T.M4vsM0ci.energy.lo": {
+  "value": -8.759429354987628,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "T.M4vsM0ci.energy.hi": {
+  "value": -8.316026769629373,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "T.M4vsM0ci.grid.point": {
+  "value": -11.718444464639916,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "T.M4vsM0ci.grid.lo": {
+  "value": -12.507624717848088,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "T.M4vsM0ci.grid.hi": {
+  "value": -11.0325954711367,
+  "source": "results_v2/paper/m4_vs_m0_ci.json (scripts/v2/s11_m4_vs_m0_ci.py)"
+ },
+ "H.noise.validation": {
+  "value": 0.005085816689110771,
+  "source": "results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv"
+ },
+ "T.M4vsM0.energy": {
+  "value": -8.511289154076973,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.grid": {
+  "value": -11.679911536950405,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.cost": {
+  "value": -8.46371501491453,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.gpuh": {
+  "value": -24.33371163938548,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.6": {
+  "value": -8.453083179849685,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.ORvsM4.6": {
+  "value": -4.380849257057717,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.4": {
+  "value": -8.390650307575909,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.ORvsM4.4": {
+  "value": -2.454555340641229,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.M4vsM0.2": {
+  "value": -8.700432325978014,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.ORvsM4.2": {
+  "value": -3.600133390211546,
+  "source": "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
+ },
+ "T.worst5.M0": {
+  "value": 18.21613668993069,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M0": {
+  "value": 12.975753824171873,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M1": {
+  "value": 27.727899687817242,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M1": {
+  "value": 11.196507388896261,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M2": {
+  "value": 17.992901422682753,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M2": {
+  "value": 5.318346973646941,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M3": {
+  "value": 16.562220562495003,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M3": {
+  "value": 3.587034614171031,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M4": {
+  "value": 58.888881081567,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M4": {
+  "value": 19.759087036070188,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M5": {
+  "value": 74.08865663352742,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M5": {
+  "value": 33.227912676230126,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M6": {
+  "value": 40.73704503640654,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M6": {
+  "value": 11.569891029631895,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.worst5.M7": {
+  "value": 22.004035425288478,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.cvar95.M7": {
+  "value": 6.905279447804888,
+  "source": "results_v2/step3_tail_stats.csv"
+ },
+ "T.slo.M4.-0.1": {
+  "value": 97.76438971335583,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M4.-0.05": {
+  "value": 98.98797258166111,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M4.0.0": {
+  "value": 99.32409323175366,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M5.-0.1": {
+  "value": 96.9696127962912,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M5.-0.05": {
+  "value": 98.66420879402436,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M5.0.0": {
+  "value": 99.21792892626978,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M6.-0.1": {
+  "value": 98.48017941295353,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M6.-0.05": {
+  "value": 99.20633665833577,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M6.0.0": {
+  "value": 99.38983196431825,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M7.-0.1": {
+  "value": 99.22736512693663,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M7.-0.05": {
+  "value": 99.3838239324085,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "T.slo.M7.0.0": {
+  "value": 99.42919426314711,
+  "source": "results_v2/ft/analysis_f6_4_2/slo_vs_target.csv"
+ },
+ "K.orig.M5.energy": {
+  "value": 0.349071978642383,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.endpoint": {
+  "value": -0.16449725234032098,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.endpoint.lo": {
+  "value": -0.8123938948262441,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.endpoint.hi": {
+  "value": 0.3051500546730904,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.endpoint.p": {
+  "value": 0.5708,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.endpoint.mde": {
+  "value": 0.7987122125095394,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.c_slo": {
+  "value": -10.760169033054199,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.c_slo.lo": {
+  "value": -15.22413264872842,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.c_slo.hi": {
+  "value": -6.585409313776812,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.c_slo.p": {
+  "value": 0.0,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.cost": {
+  "value": -0.8216385468559372,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.cost.lo": {
+  "value": -1.608611885560036,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.cost.hi": {
+  "value": -0.22303306384208726,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M6-M5.cost.p": {
+  "value": 0.033,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M7-M5.endpoint": {
+  "value": 0.19962840655567074,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M7-M5.endpoint.lo": {
+  "value": -0.49958003506288395,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M7-M5.endpoint.hi": {
+  "value": 0.6420910545180294,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M7-M5.endpoint.p": {
+  "value": 0.5132,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M5.worst5": {
+  "value": 74.08865663352742,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.orig.M5.slo-0.05": {
+  "value": 98.66420879402436,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M5.energy": {
+  "value": 0.34842977168443606,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.endpoint": {
+  "value": 0.01951416036049585,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.endpoint.lo": {
+  "value": -0.12521010473654268,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.endpoint.hi": {
+  "value": 0.1475198825212567,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.endpoint.p": {
+  "value": 0.7412,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.endpoint.mde": {
+  "value": 0.19492098868949684,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.c_slo": {
+  "value": -4.064211079954608,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.c_slo.lo": {
+  "value": -10.3845354058018,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.c_slo.hi": {
+  "value": 0.35060166977444757,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.c_slo.p": {
+  "value": 1.0,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.cost": {
+  "value": -0.20557703155745055,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.cost.lo": {
+  "value": -0.5033202803898511,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.cost.hi": {
+  "value": 0.016958793770363443,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M6-M5.cost.p": {
+  "value": 0.9576,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M7-M5.endpoint": {
+  "value": 0.3843109560269752,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M7-M5.endpoint.lo": {
+  "value": 0.18144035221008117,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M7-M5.endpoint.hi": {
+  "value": 0.6027888912035366,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M7-M5.endpoint.p": {
+  "value": 0.0024,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M5.worst5": {
+  "value": 53.7029762542115,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ },
+ "K.m5m.M5.slo-0.05": {
+  "value": 98.99560394089667,
+  "source": "original: analysis_perfold_f6_4_2, analysis_f6_4_2, step3_tail_stats.csv; matched: analysis_perfold_f6_4_2_m5m, analysis_f6_4_2_m5m, step3_m5m_tail_stats.csv "
+ }
+}

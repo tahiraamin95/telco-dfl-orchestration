@@ -1,0 +1,12 @@
+source,margin,endpoint_rel_diff,per_window_abs_median,per_window_abs_max,slo_diff_pp,cost_rel_diff,matched_level,label
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",-0.3,0.0004014186674505815,0.001309773697296679,0.00297636822165126,0.03462206190513184,-0.002253768476973672,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",-0.2,0.0001231095335962884,0.001285489776081672,0.004671092059908233,0.0009269273035794612,-9.47340432067012e-05,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",-0.1,0.0003810894895377448,0.0009113446648343348,0.004370203926186145,-0.013191523610889266,0.0029935896598720646,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",-0.05,0.00028349389553250504,0.00021834972895506954,0.0025354162918331813,-0.0004810902247465165,-0.00032906936010768106,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",0.0,0.00038547276147338216,0.001258003628503701,0.005487081051096632,-0.0035102523279317843,0.0002357194841566823,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",0.1,0.0007512259887505479,0.0004895726546356727,0.0027783086042811878,-0.00026804166071148217,3.8589882913608875e-05,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: M5 seed 1 vs M4 seed 0 (identical forecasts; planner seed only)",0.2,0.00042531921823307783,0.0007531459002001473,0.0032557959165961936,0.0009281450688458648,0.00023445069322192147,,"POST HOC: descriptive, from existing outputs"
+"test day, pilot fold: same pair at the matched SLO level",,0.0005686075811990321,,,,,0.9936551058352514,"POST HOC: descriptive, from existing outputs"
+"validation day: M4 seed 1 vs seed 0, margin 0",0.0,5.085816689110771e-05,0.00033290971006660214,0.0010840924961252492,0.0016522057502799115,0.00026391664965134064,,"POST HOC: descriptive, from existing outputs"
+primary CI half-width (pilot_f6),,0.0011769112296504075,,,,,,"POST HOC: descriptive, from existing outputs"
+primary CI half-width (pooled_6_4_2),,0.005587719747496673,,,,,,"POST HOC: descriptive, from existing outputs"

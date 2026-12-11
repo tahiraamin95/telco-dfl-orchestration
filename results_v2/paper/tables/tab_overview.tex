@@ -1,0 +1,27 @@
+\begin{table*}[!t]
+\centering
+\caption{All methods at their validation-tuned margins, pooled over the three test days. Energy and grid energy are in kWh per 1{,}000 on-time requests. Cost terms are in cost units per window. Solar-first events are per 1{,}000 steps.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\hline
+Method & Margin $m$ & SLO compl. (\%) & Energy & Grid energy & Total cost & SLO-violation cost & Starts per window & Solar-first events\\
+\hline
+Reactive & $+0.1$ & $99.32$ & $0.383$ & $0.277$ & $2146$ & $35.0$ & $50.3$ & $31.0$\\
+Persistence & $+0.0$ & $99.37$ & $0.360$ & $0.256$ & $1997$ & $32.7$ & $76.4$ & $5.9$\\
+LightGBM & $+0.0$ & $99.42$ & $0.359$ & $0.252$ & $1945$ & $6.5$ & $80.5$ & $0.8$\\
+Zero-shot & $+0.0$ & $99.42$ & $0.354$ & $0.248$ & $1907$ & $3.3$ & $65.7$ & $1.3$\\
+Base & $+0.0$ & $99.34$ & $0.350$ & $0.244$ & $1964$ & $85.8$ & $73.3$ & $0.5$\\
+Acc-head & $+0.0$ & $99.23$ & $0.347$ & $0.242$ & $2019$ & $160.3$ & $69.6$ & $1.7$\\
+DFL-head & $+0.0$ & $99.40$ & $0.353$ & $0.247$ & $1940$ & $41.8$ & $77.2$ & $1.1$\\
+DFL+CVaR & $+0.0$ & $99.43$ & $0.359$ & $0.252$ & $1954$ & $12.5$ & $81.7$ & $0.0$\\
+Oracle & n/a & $99.15$ & $0.336$ & $0.233$ & $1803$ & $7.1$ & $73.1$ & $5.1$\\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Margins are chosen on pilot validation by lowest mean cost; the oracle has no margin. Compliance differs between methods here, so energy values in this table are not compared at equal SLO. 
+% source: results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv
+\end{minipage}
+\end{table*}

@@ -1,0 +1,9 @@
+[      0s] fold 6: m5 all
+[      9s] m5_t00_s0: best val loss 1.0000 at step 0
+[     18s] m5_t01_s0: best val loss 1.1000 at step 0
+[     27s] m5_t02_s0: best val loss 1.0000 at step 0
+[     36s] m5_t03_s0: best val loss 1.1000 at step 0
+[     49s] m5_t04_s0: best val loss 1.0000 at step 0
+[     61s] m5_t05_s0: best val loss 1.1000 at step 0
+[     74s] m5_t06_s0: best val loss 1.0000 at step 0
+[     85s] m5_t07_s0: best val loss 1.1000 at step 0

@@ -1,0 +1,35 @@
+\begin{table*}[!t]
+\centering
+\caption{Energy at the matched SLO level $\sigma^\ast$ per test day and pooled (primary endpoint, kWh per 1{,}000 on-time requests). Differences are in percent with 95\% bootstrap intervals and two-sided $p$ values. MDE is the minimum detectable effect of the primary comparison at $\alpha=0.05$ and 80\% power.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lllll@{}}
+\hline
+& Day 6 (pilot) & Day 4 & Day 2 & Pooled\\
+\hline
+$\sigma^\ast$ (\%) & $99.37$ & $99.10$ & $99.36$ & per day\\
+Base energy & $0.3697$ & $0.3451$ & $0.3308$ & $0.3485$\\
+Acc-head energy & $0.3698$ & $0.3438$ & $0.3337$ & $0.3491$\\
+DFL-head energy & $0.3699$ & $0.3450$ & $0.3307$ & $0.3485$\\
+DFL+CVaR energy & $0.3720$ & $0.3456$ & $0.3317$ & $0.3498$\\
+\hline
+DFL-head vs Acc-head (primary), \% & $+0.03$ [$-0.09$, $0.15$] & $+0.34$ [$0.24$, $0.42$] & $-0.90$ [$-1.09$, $-0.73$] & $-0.16$ [$-0.81$, $0.31$]\\
+\quad $p$ & $0.63$ & $<0.001$ & $<0.001$ & $0.57$\\
+\quad MDE, \% & $0.17$ & $0.13$ & $0.26$ & $0.80$\\
+DFL-head vs Base, \% & $+0.06$ [$-0.08$, $0.18$] & $-0.04$ [$-0.10$, $0.03$] & $-0.04$ [$-0.25$, $0.15$] & $0.00$ [$-0.12$, $0.12$]\\
+\quad $p$ & $0.39$ & $0.25$ & $0.76$ & $0.92$\\
+Acc-head vs Base, \% & $+0.03$ [$-0.03$, $0.08$] & $-0.38$ [$-0.47$, $-0.25$] & $+0.87$ [$0.69$, $1.09$] & $+0.16$ [$-0.34$, $0.78$]\\
+\quad $p$ & $0.34$ & $<0.001$ & $<0.001$ & $0.58$\\
+DFL+CVaR vs DFL-head, \% & $+0.57$ [$0.44$, $0.72$] & $+0.19$ [$0.11$, $0.27$] & $+0.32$ [$0.14$, $0.48$] & $+0.36$ [$0.17$, $0.61$]\\
+\quad $p$ & $<0.001$ & $<0.001$ & $0.001$ & $<0.001$\\
+DFL+CVaR vs Acc-head, \% & $+0.60$ [$0.55$, $0.66$] & $+0.53$ [$0.39$, $0.63$] & $-0.59$ [$-0.82$, $-0.41$] & $+0.20$ [$-0.50$, $0.64$]\\
+\quad $p$ & $<0.001$ & $<0.001$ & $<0.001$ & $0.51$\\
+\hline
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\textwidth}\footnotesize
+Per-day intervals resample the 13 windows of the day (block bootstrap, $B=10{,}000$); pooled intervals resample days and then windows. The MDE is $(z_{0.975}+z_{0.8})$ times the standard error implied by the interval, $(\mathrm{hi}-\mathrm{lo})/(2z_{0.975})$. All $p$ values are two-sided bootstrap values, $2\min(\Pr[\hat\Delta^\ast\ge0],\Pr[\hat\Delta^\ast\le0])$, and are not adjusted; the Holm correction applies to the secondary metrics of Table~\ref{tab:secondary}. The MDE is computed after the results as a descriptive aid. The intervals do not include the error of the interpolation in~\eqref{eq:iso}. Acc-head is the head fixed in advance; Table~\ref{tab:m5m} gives the matched Acc-head. 
+% source: results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv and comparisons.csv (level matched)
+\end{minipage}
+\end{table*}
