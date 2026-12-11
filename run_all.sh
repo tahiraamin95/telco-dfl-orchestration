@@ -2,6 +2,7 @@
 # Full reproduction, in order. Run from the repository root.
 # GPU stages need one CUDA GPU (about 10 GB); run them one at a time.
 # Every closed-loop job resumes from its CSV file, so the script can be restarted.
+# Two steps need a trial number printed by the step before them (marked below).
 set -euo pipefail
 cd "$(dirname "$0")"
 export PYTHONPATH=. PYTHONIOENCODING=utf-8
@@ -46,6 +47,14 @@ done
 for f in 4 2; do S2_FOLD=$f $PY $S/s2_run.py val M4; done
 S2_FOLD=6 $PY $S/s2_run.py val M5,M6,M7
 for f in 6 4 2; do S2_FOLD=$f $PY $S/s2ft_steps_backfill.py; done
+for f in 6 4 2; do S2_FOLD=$f $PY $S/s2_run.py test M7 --fine-m7; done     # M7 at margin -0.05
+
+# 4b. Ablation and sensitivity runs
+for f in 6 4 2; do S2_FOLD=$f $PY $S/s2_run.py test M4u,M6u; done        # start-up-unaware planner
+S2_FOLD=6 $PY $S/s2_run.py test M4,M6 --warm 0.1                          # 1.5-min warm-up (pilot)
+S2_FOLD=6 $PY $S/s2_run.py test M4u,M6u --warm 0.1
+S2_FOLD=4 $PY $S/s2_run.py val M4 --pv 4                                  # doubled solar (day 4)
+S2_FOLD=4 $PY $S/s2_run.py test M4,M5,M6 --pv 4
 
 # 5. Matched Acc-head (same training budget and checkpoint rule as DFL-head)
 S2_FOLD=6 $PY $S/s2_heads.py m5m all 0
