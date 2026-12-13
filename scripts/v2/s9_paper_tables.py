@@ -92,17 +92,17 @@ for m in ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "OR"]:
     for k, x in v.items():
         fact(f"A.{m}.{k}", x, src_a)
     w5 = "n/a" if m == "OR" else f"${100 * st_a.loc[m, 'worst5_share_of_total']:.0f}$"
-    rows.append(f"{N[m]} & {marg} & ${v['slo']:.2f}$ & ${v['e']:.3f}$ & ${v['gr']:.3f}$ & ${v['cost']:.0f}$ & ${v['cs']:.1f}$ & ${v['st']:.1f}$ & ${v['ev']:.1f}$ & {w5}\\\\")
+    rows.append(f"{N[m]} & {marg} & ${v['slo']:.2f}$ & ${v['e']:.3f}$ & ${v['gr']:.3f}$ & ${v['cost']:.0f}$ & ${v['cs']:.1f}$ & ${v['st']:.1f}$ & {w5}\\\\")
 write("tab_overview", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
     "\\caption{All methods at their validation-tuned margins, pooled over the three test days.}",
     "\\label{tab:overview}", "\\footnotesize", "\\setlength{\\tabcolsep}{5pt}",
-    "\\fitwide{\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\hline",
-    "& Margin & SLO & & Grid & Total & SLO-viol. & Starts per & Solar-first & Worst-5\\% \\\\",
-    "Method & $m$ & compl. (\\%) & Energy & energy & cost & cost & window & events & regret (\\%)\\\\",
+    "\\fitwide{\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\hline",
+    "& Margin & SLO & & Grid & Total & SLO-viol. & Starts per & Worst-5\\% \\\\",
+    "Method & $m$ & compl. (\\%) & Energy & energy & cost & cost & window & regret (\\%)\\\\",
     "\\hline", *rows, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Energy and grid energy in kWh per 1{,}000 on-time requests; costs in units per window; solar-first events per 1{,}000 steps; last column: share of regret against the oracle in the worst 5\\% of steps. "
+    "Energy and grid energy in kWh per 1{,}000 on-time requests; costs in units per window; last column: share of regret against the oracle in the worst 5\\% of steps. "
     "Compliance differs between methods here, so energy is not compared at equal SLO. ", "% source: " + src_a + "; results_v2/step3_tail_stats.csv",
     "\\end{minipage}", "\\end{table*}", ""]))
 # % comment for source goes into the paper next to the table
