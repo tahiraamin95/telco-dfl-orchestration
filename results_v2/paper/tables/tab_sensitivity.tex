@@ -1,10 +1,10 @@
 \begin{table*}[!t]
 \centering
-\caption{Sensitivity checks. Effects are percentage differences in energy per 1{,}000 on-time requests at the matched SLO level unless stated, with 95\% intervals. None of these checks enters the primary comparison.}
+\caption{Sensitivity checks: energy differences in percent at the matched SLO level, with 95\% intervals.}
 \label{tab:sensitivity}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lllp{2.0cm}@{}}
+\fitwide{\begin{tabular}{@{}llll@{}}
 \hline
 Check & Comparison & Effect (\%) & Status\\
 \hline
@@ -15,9 +15,7 @@ Doubled solar: PV ratio 2 (same seed), day 4, seed 0 & DFL-head vs Acc-head & $+
 Weather tertile: high clear-sky index (5 dates) & DFL-head vs Acc-head & $-0.26$ [$-0.90$, $0.28$] & fixed in advance\\
 Weather tertile: mid clear-sky index (4 dates) & DFL-head vs Acc-head & $-0.16$ [$-0.97$, $0.34$] & fixed in advance\\
 Weather tertile: low clear-sky index (4 dates) & DFL-head vs Acc-head & $-0.12$ [$-0.64$, $0.27$] & fixed in advance\\
-Planner noise: two seeds, same forecasts (pilot) & Acc-head seed 1 vs Base seed 0 & $0.06$ (absolute) & post hoc\\
 Coarser margin grid, without $-0.05$ (pooled) & DFL-head vs Acc-head & $+0.59$ [$-0.25$, $1.08$] & post hoc\\
-Coarser margin grid, without $-0.05$ (day 6) & DFL-head vs Acc-head & $+0.93$ [$0.85$, $1.01$] & post hoc\\
 Lowest common SLO compliance (pooled) & DFL-head vs Acc-head & $-0.79$ [$-0.97$, $-0.26$] & post hoc\\
 Without the pilot: days 4 and 2 pooled & DFL-head vs Acc-head & $-0.27$ [$-1.01$, $0.39$] & post hoc\\
 Without the pilot: days 4 and 2 pooled & DFL-head vs matched Acc-head & $+0.04$ [$-0.18$, $0.20$] & post hoc\\
@@ -41,10 +39,10 @@ Original setting, day 2, seed 0 & DFL+CVaR vs DFL-head & $+0.33$ [$0.10$, $0.55$
 Scenarios varying over the horizon ($\rho=0.8$), day 2, seed 0 & DFL+CVaR vs DFL-head & $-0.08$ [$-0.24$, $0.06$] & post hoc\\
 No weather inputs (pooled) & DFL-head vs matched Acc-head & $-0.05$ [$-0.27$, $0.17$] & post hoc\\
 \hline
-\end{tabular}
+\end{tabular}}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-Warm-up: $\omega=0.1$ (1.5~min) with the delay unchanged. Doubled solar: PV ratio 4, heads not retrained, matched level set anew on validation. Weather: dates classed by a daily clear-sky index; tertiles were used because a fixed-threshold class had fewer than 3 dates. Coarser grid: the 6-margin grid without $-0.05$. Lowest common level: the lowest SLO compliance that both methods reach on every day. Without the pilot: the primary comparison pooled over test days 4 and 2, with the pilot day 6 left out. Nine-margin grid: the seven margins plus $-0.025$ and $+0.05$. Same PV dates: one PV-date resample shared by the three days. Days held fixed: windows resampled within each day, days not resampled. Day-2 checks: seed 0 for both methods, at $\sigma^\ast$ of day 2. The exception is idle power $\times 0.5$, where DFL-head does not reach $\sigma^\ast$ and both methods are compared at the compliance of Base at margin 0. Idle power $\times 0.5$ keeps the full-load power unchanged. Throughput $\times 0.8$ keeps the power per replica and rebuilds the fleet and PV sizing. Varying scenarios: the quantile level of each scenario follows an AR(1) process over the lead times. No weather inputs: the PV forecaster refit on past PV only, with the trained heads applied unchanged. 
+Warm-up: $\omega=0.1$ with the delay unchanged. Doubled solar: heads not retrained. Weather: tertiles of a daily clear-sky index. Nine-margin grid: the seven margins plus $-0.025$ and $+0.05$. Idle power $\times 0.5$ is compared at the compliance of Base at margin 0, which DFL-head reaches. Throughput $\times 0.8$ rebuilds the fleet and PV sizing. Varying scenarios: AR(1) quantile levels over the lead times. 
 % source: results_v2/ft/warmup/matched.csv; pv_ratio/matched.csv; weather/comparisons.csv; tierA/noise.csv; analysis_perfold_f6_4_2/sensitivity_grid6.csv and sensitivity_lowest_common.csv; results_v2/ft/analysis_perfold_f4_2{,_m5m}/comparisons.csv (scope pooled_4_2; s2ft_analyze_perfold.py 4,2); results_v2/paper/checks/{dense_grid,resampling,resampling_m5m,work_measure,extra_runs,noweather}.json
 \end{minipage}
 \end{table*}

@@ -1,10 +1,10 @@
 \begin{table*}[!t]
 \centering
-\caption{All methods at their validation-tuned margins, pooled over the three test days. Energy and grid energy are in kWh per 1{,}000 on-time requests. Cost terms are in cost units per window. Solar-first events are per 1{,}000 steps. The last column is the share of total regret against the oracle that falls in the worst 5\% of steps.}
+\caption{All methods at their validation-tuned margins, pooled over the three test days.}
 \label{tab:overview}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrrrrrr@{}}
+\fitwide{\begin{tabular}{@{}lrrrrrrrrr@{}}
 \hline
 & Margin & SLO & & Grid & Total & SLO-viol. & Starts per & Solar-first & Worst-5\% \\
 Method & $m$ & compl. (\%) & Energy & energy & cost & cost & window & events & regret (\%)\\
@@ -19,10 +19,10 @@ DFL-head & $+0.0$ & $99.40$ & $0.353$ & $0.247$ & $1940$ & $41.8$ & $77.2$ & $1.
 DFL+CVaR & $+0.0$ & $99.43$ & $0.359$ & $0.252$ & $1954$ & $12.5$ & $81.7$ & $0.0$ & $22$\\
 Oracle & n/a & $99.15$ & $0.336$ & $0.233$ & $1803$ & $7.1$ & $73.1$ & $5.1$ & n/a\\
 \hline
-\end{tabular}
+\end{tabular}}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-Margins are chosen on pilot validation by lowest mean cost; the oracle has no margin. Compliance differs between methods here, so energy values in this table are not compared at equal SLO. 
+Energy and grid energy in kWh per 1{,}000 on-time requests; costs in units per window; solar-first events per 1{,}000 steps; last column: share of regret against the oracle in the worst 5\% of steps. Compliance differs between methods here, so energy is not compared at equal SLO. 
 % source: results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv; results_v2/step3_tail_stats.csv
 \end{minipage}
 \end{table*}

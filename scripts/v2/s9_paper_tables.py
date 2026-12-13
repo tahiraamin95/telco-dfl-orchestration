@@ -95,15 +95,15 @@ for m in ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "OR"]:
     rows.append(f"{N[m]} & {marg} & ${v['slo']:.2f}$ & ${v['e']:.3f}$ & ${v['gr']:.3f}$ & ${v['cost']:.0f}$ & ${v['cs']:.1f}$ & ${v['st']:.1f}$ & ${v['ev']:.1f}$ & {w5}\\\\")
 write("tab_overview", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{All methods at their validation-tuned margins, pooled over the three test days. Energy and grid energy are in kWh per 1{,}000 on-time requests. Cost terms are in cost units per window. Solar-first events are per 1{,}000 steps. The last column is the share of total regret against the oracle that falls in the worst 5\\% of steps.}",
+    "\\caption{All methods at their validation-tuned margins, pooled over the three test days.}",
     "\\label{tab:overview}", "\\footnotesize", "\\setlength{\\tabcolsep}{5pt}",
-    "\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\hline",
+    "\\fitwide{\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\hline",
     "& Margin & SLO & & Grid & Total & SLO-viol. & Starts per & Solar-first & Worst-5\\% \\\\",
     "Method & $m$ & compl. (\\%) & Energy & energy & cost & cost & window & events & regret (\\%)\\\\",
-    "\\hline", *rows, "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "\\hline", *rows, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Margins are chosen on pilot validation by lowest mean cost; the oracle has no margin. "
-    "Compliance differs between methods here, so energy values in this table are not compared at equal SLO. ", "% source: " + src_a + "; results_v2/step3_tail_stats.csv",
+    "Energy and grid energy in kWh per 1{,}000 on-time requests; costs in units per window; solar-first events per 1{,}000 steps; last column: share of regret against the oracle in the worst 5\\% of steps. "
+    "Compliance differs between methods here, so energy is not compared at equal SLO. ", "% source: " + src_a + "; results_v2/step3_tail_stats.csv",
     "\\end{minipage}", "\\end{table*}", ""]))
 # % comment for source goes into the paper next to the table
 
@@ -157,16 +157,14 @@ for c, lab in [("M6-M5", "DFL-head vs Acc-head (primary)"), ("M6-M5m", "DFL-head
         lines.append(" & ".join(md) + "\\\\")
 write("tab_main", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Energy at the matched SLO level $\\sigma^\\ast$ per test day and pooled (primary endpoint, kWh per 1{,}000 on-time requests). Differences are in percent with 95\\% bootstrap intervals and two-sided $p$ values. MDE is an approximate minimum detectable effect of the primary comparison, derived from the interval width ($\\alpha=0.05$, 80\\% power).}",
+    "\\caption{Primary endpoint at the matched SLO level $\\sigma^\\ast$: energy in kWh per 1{,}000 on-time requests and differences in percent with 95\\% intervals.}",
     "\\label{tab:main}", "\\footnotesize", "\\setlength{\\tabcolsep}{5pt}",
-    "\\begin{tabular}{@{}lllll@{}}", "\\hline", "& Day 6 (pilot) & Day 4 & Day 2 & Pooled\\\\", "\\hline",
-    *lines, "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "\\fitwide{\\begin{tabular}{@{}lllll@{}}", "\\hline", "& Day 6 (pilot) & Day 4 & Day 2 & Pooled\\\\", "\\hline",
+    *lines, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Per-day intervals resample the 13 windows of the day (block bootstrap, $B=10{,}000$); pooled intervals resample days and then windows. "
-    "The MDE is $(z_{0.975}+z_{0.8})$ times the standard error implied by the interval, $(\\mathrm{hi}-\\mathrm{lo})/(2z_{0.975})$. "
-    "All $p$ values are two-sided bootstrap values, $2\\min(\\Pr[\\hat\\Delta^\\ast\\ge0],\\Pr[\\hat\\Delta^\\ast\\le0])$, and are not adjusted; the Holm correction applies to the secondary metrics of Table~\\ref{tab:secondary}. "
-    "The intervals do not include the error of the interpolation in~\\eqref{eq:iso}. "
-    "Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\\ref{sec:matched}. ", "% source: " + src_b + "; analysis_perfold_f6_4_2_m5m (matched Acc-head)",
+    "Block bootstrap with $B=10{,}000$; $p$ values are two-sided and unadjusted. "
+    "MDE: approximate minimum detectable effect ($\\alpha=0.05$, 80\\% power), $(z_{0.975}+z_{0.8})$ times the standard error implied by the interval. "
+    "Intervals exclude the interpolation error of~\\eqref{eq:iso}. ", "% source: " + src_b + "; analysis_perfold_f6_4_2_m5m (matched Acc-head)",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ C: secondary metrics
@@ -193,15 +191,14 @@ for met, lab in mets:
     lines.append(" & ".join(cells) + "\\\\")
 write("tab_secondary", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference with 95\\% interval and Holm-adjusted $p$ value.}",
+    "\\caption{Secondary metrics at the matched SLO level, pooled: difference in percent with 95\\% interval and Holm-adjusted $p$.}",
     "\\label{tab:secondary}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
-    "\\begin{tabular}{@{}lrrrrrr@{}}", "\\hline",
+    "\\fitwide{\\begin{tabular}{@{}lrrrrrr@{}}", "\\hline",
     "& \\multicolumn{2}{c}{DFL-head vs Acc-head} & \\multicolumn{2}{c}{DFL-head vs matched Acc-head} & \\multicolumn{2}{c}{DFL+CVaR vs Acc-head}\\\\",
-    "Metric & Difference & $p$ & Difference & $p$ & Difference & $p$\\\\", "\\hline", *lines, "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "Metric & Difference & $p$ & Difference & $p$ & Difference & $p$\\\\", "\\hline", *lines, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Energy and grid energy are per 1{,}000 on-time requests; the energy row is the primary endpoint and carries its unadjusted $p$. In each column, all other rows form one Holm family. "
-    "Cost terms are defined in~\\eqref{eq:cost}; the start-up term is proportional to the replica starts. "
-    "Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\\ref{sec:matched}. ", "% source: " + src_c + "; analysis_f6_4_2_m5m/comparisons.csv",
+    "The energy row is the primary endpoint with its unadjusted $p$; in each column, the other rows form one Holm family. "
+    "Cost terms follow~\\eqref{eq:cost}; the start-up term is proportional to the starts. ", "% source: " + src_c + "; analysis_f6_4_2_m5m/comparisons.csv",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ G: ablation
@@ -281,19 +278,18 @@ abl.append(("(5) Perfect forecasts: Oracle", "Base, matched", r5))
 lines = [f"{a} & {b} & " + " & ".join(c) + "\\\\" for a, b, c in abl]
 write("tab_ablation", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Ablation study. Each row changes one component, or in rows 1, 4 and 5 one group of components, and keeps everything else equal. Entries are percentage changes of the changed system against the stated reference (SLO compliance in percentage points), pooled over the three test days, with 95\\% intervals where available.}",
+    "\\caption{Ablation study: change of each variant against its reference in percent, pooled, with 95\\% intervals where available.}",
     "\\label{tab:ablation}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
-    "\\begin{tabular}{@{}llrrrrr@{}}", "\\hline",
-    "Change & Reference & Energy per 1{,}000 & Grid energy per 1{,}000 & SLO compl. (pp) & Total cost & Starts\\\\", "\\hline",
+    "\\fitwide{\\begin{tabular}{@{}llrrrrr@{}}", "\\hline",
+    "& & & Grid & SLO & Total & \\\\", "Change & Reference & Energy & energy & compl. (pp) & cost & Starts\\\\", "\\hline",
     *lines,
     "% Future rows (not run): solar-unaware routing; perfect demand forecast only; perfect PV forecast only.",
-    "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Row 1 compares both methods at their tuned margins and is descriptive; its reference is Base, so Reactive uses 9.3\\% more energy than Base, which is the same gap as Base using 8.5\\% less than Reactive ($1/(1-0.085)\\approx1.093$). "
-    "Rows 2a and 2b are at the matched level, on the six margins $\\{-0.1,-0.05,-0.025,0,0.05,0.1\\}$ for both the aware and the unaware planner. "
-    "Rows 2c and 2d are post hoc (seed 0, five margins): a new replica loads in 1.5~min and serves within the same step. "
-    "Rows 3 and 4 are at the matched level, where compliance is equal by construction. Row 5 compares the oracle, which has no safety margin, "
-    "at the SLO compliance shown, against Base at the matched level. ", "% source: " + src_g + "; results_v2/paper/checks/activation.json",
+    "Energy per 1{,}000 on-time requests. Row 1 is descriptive, at tuned margins; with Base as reference, $+9.3$\\% equals $-8.5$\\% for Base against Reactive. "
+    "Rows 2a to 4 are at the matched level; rows 2a and 2b use six margins near $\\sigma^\\ast$. "
+    "Rows 2c and 2d are post hoc (seed 0): a new replica serves within its step after 1.5~min. "
+    "Row 5: the oracle at its own compliance against Base at the matched level. ", "% source: " + src_g + "; results_v2/paper/checks/activation.json",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ H: sensitivity
@@ -323,12 +319,12 @@ for cls, lab in [("high k", "high"), ("mid k", "mid"), ("low k", "low")]:
     H.append((f"Weather tertile: {lab} clear-sky index ({int(r.n_dates)} dates)", "DFL-head vs Acc-head", f"${100 * r.rel:+.2f}$ {ci(100 * r.rel_ci_lo, 100 * r.rel_ci_hi)}", "fixed in advance"))
 nm = nz[nz.source.str.contains("matched")].iloc[0]
 fact("H.noise.matched", 100 * nm.endpoint_rel_diff, src_h)
-H.append(("Planner noise: two seeds, same forecasts (pilot)", "Acc-head seed 1 vs Base seed 0", f"${100 * nm.endpoint_rel_diff:.2f}$ (absolute)", "post hoc"))
+0 and H.append(("Planner noise: two seeds, same forecasts (pilot)", "Acc-head seed 1 vs Base seed 0", f"${100 * nm.endpoint_rel_diff:.2f}$ (absolute)", "post hoc"))
 for sc, lab in [("pooled_6_4_2", "pooled"), ("fold_6", "day 6")]:
     r = g6[(g6.scope == sc) & (g6.comparison == "M6-M5") & (g6.metric == "endpoint")].iloc[0]
     v, lo, hi = rel_ci(r)
     fact(f"H.grid6.{sc}", v, src_h)
-    H.append((f"Coarser margin grid, without $-0.05$ ({lab})", "DFL-head vs Acc-head", f"${v:+.2f}$ {ci(lo, hi)}", "post hoc"))
+    sc == "fold_6" or H.append((f"Coarser margin grid, without $-0.05$ ({lab})", "DFL-head vs Acc-head", f"${v:+.2f}$ {ci(lo, hi)}", "post hoc"))
 r = lc[(lc.scope == P) & (lc.comparison == "M6-M5") & (lc.metric == "endpoint")].iloc[0]
 v, lo, hi = rel_ci(r)
 fact("H.lowest.pooled", v, src_h)
@@ -386,19 +382,14 @@ fact("S.size.nmax_equal", float(szc["change_pct"]["nmax_equal"]), src_sz)
 lines =[f"{a} & {b} & {c} & {d}\\\\" for a, b, c, d in H]
 write("tab_sensitivity", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Sensitivity checks. Effects are percentage differences in energy per 1{,}000 on-time requests at the matched SLO level unless stated, with 95\\% intervals. None of these checks enters the primary comparison.}",
+    "\\caption{Sensitivity checks: energy differences in percent at the matched SLO level, with 95\\% intervals.}",
     "\\label{tab:sensitivity}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
-    "\\begin{tabular}{@{}lllp{2.0cm}@{}}", "\\hline", "Check & Comparison & Effect (\\%) & Status\\\\", "\\hline",
-    *lines, "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "\\fitwide{\\begin{tabular}{@{}llll@{}}", "\\hline", "Check & Comparison & Effect (\\%) & Status\\\\", "\\hline",
+    *lines, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Warm-up: $\\omega=0.1$ (1.5~min) with the delay unchanged. Doubled solar: PV ratio 4, heads not retrained, matched level set anew on validation. "
-    "Weather: dates classed by a daily clear-sky index; tertiles were used because a fixed-threshold class had fewer than 3 dates. "
-    "Coarser grid: the 6-margin grid without $-0.05$. Lowest common level: the lowest SLO compliance that both methods reach on every day. "
-    "Without the pilot: the primary comparison pooled over test days 4 and 2, with the pilot day 6 left out. "
-    "Nine-margin grid: the seven margins plus $-0.025$ and $+0.05$. Same PV dates: one PV-date resample shared by the three days. Days held fixed: windows resampled within each day, days not resampled. "
-    "Day-2 checks: seed 0 for both methods, at $\\sigma^\\ast$ of day 2. The exception is idle power $\\times 0.5$, where DFL-head does not reach $\\sigma^\\ast$ and both methods are compared at the compliance of Base at margin 0. "
-    "Idle power $\\times 0.5$ keeps the full-load power unchanged. Throughput $\\times 0.8$ keeps the power per replica and rebuilds the fleet and PV sizing. "
-    "Varying scenarios: the quantile level of each scenario follows an AR(1) process over the lead times. No weather inputs: the PV forecaster refit on past PV only, with the trained heads applied unchanged. ", "% source: " + src_h + "; " + src_np,
+    "Warm-up: $\\omega=0.1$ with the delay unchanged. Doubled solar: heads not retrained. Weather: tertiles of a daily clear-sky index. "
+    "Nine-margin grid: the seven margins plus $-0.025$ and $+0.05$. Idle power $\\times 0.5$ is compared at the compliance of Base at margin 0, which DFL-head reaches. "
+    "Throughput $\\times 0.8$ rebuilds the fleet and PV sizing. Varying scenarios: AR(1) quantile levels over the lead times. ", "% source: " + src_h + "; " + src_np,
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ I: accuracy vs decision

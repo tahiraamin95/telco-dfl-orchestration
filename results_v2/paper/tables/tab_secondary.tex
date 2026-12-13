@@ -1,10 +1,10 @@
 \begin{table*}[!t]
 \centering
-\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference with 95\% interval and Holm-adjusted $p$ value.}
+\caption{Secondary metrics at the matched SLO level, pooled: difference in percent with 95\% interval and Holm-adjusted $p$.}
 \label{tab:secondary}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrrr@{}}
+\fitwide{\begin{tabular}{@{}lrrrrrr@{}}
 \hline
 & \multicolumn{2}{c}{DFL-head vs Acc-head} & \multicolumn{2}{c}{DFL-head vs matched Acc-head} & \multicolumn{2}{c}{DFL+CVaR vs Acc-head}\\
 Metric & Difference & $p$ & Difference & $p$ & Difference & $p$\\
@@ -21,10 +21,10 @@ GPU-hours & $-0.4$ [$-1.7$, $0.8$] & $1.00$ & $+0.1$ [$-0.2$, $0.3$] & $1.00$ & 
 Solar used & $-0.2$ [$-0.5$, $0.1$] & $1.00$ & $0.0$ [$-0.2$, $0.1$] & $1.00$ & $+0.3$ [$0.0$, $0.5$] & $0.46$\\
 PV curtailed & $+0.9$ [$-0.3$, $2.5$] & $1.00$ & $+0.2$ [$-0.4$, $1.0$] & $1.00$ & $-1.4$ [$-2.9$, $0.0$] & $0.46$\\
 \hline
-\end{tabular}
+\end{tabular}}
 \par\smallskip
 \begin{minipage}{\textwidth}\footnotesize
-Energy and grid energy are per 1{,}000 on-time requests; the energy row is the primary endpoint and carries its unadjusted $p$. In each column, all other rows form one Holm family. Cost terms are defined in~\eqref{eq:cost}; the start-up term is proportional to the replica starts. Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\ref{sec:matched}. 
+The energy row is the primary endpoint with its unadjusted $p$; in each column, the other rows form one Holm family. Cost terms follow~\eqref{eq:cost}; the start-up term is proportional to the starts. 
 % source: results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S); analysis_f6_4_2_m5m/comparisons.csv
 \end{minipage}
 \end{table*}
