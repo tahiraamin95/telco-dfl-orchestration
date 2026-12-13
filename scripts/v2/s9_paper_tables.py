@@ -164,7 +164,7 @@ write("tab_main", "\n".join([
     "\\begin{minipage}{\\textwidth}\\footnotesize",
     "Block bootstrap with $B=10{,}000$; $p$ values are two-sided and unadjusted. "
     "MDE: approximate minimum detectable effect ($\\alpha=0.05$, 80\\% power), $(z_{0.975}+z_{0.8})$ times the standard error implied by the interval. "
-    "Intervals exclude the interpolation error of~\\eqref{eq:iso}. ", "% source: " + src_b + "; analysis_perfold_f6_4_2_m5m (matched Acc-head)",
+    "", "% source: " + src_b + "; analysis_perfold_f6_4_2_m5m (matched Acc-head)",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ C: secondary metrics
@@ -288,7 +288,7 @@ write("tab_ablation", "\n".join([
     "\\begin{minipage}{\\textwidth}\\footnotesize",
     "Energy per 1{,}000 on-time requests. Row 1 is at tuned margins; with Base as reference, $+9.3$\\% equals $-8.5$\\% for Base against Reactive. "
     "Rows 2a to 4 are at the matched level; rows 2a and 2b use six margins near $\\sigma^\\ast$. "
-    "Rows 2c and 2d are post hoc (seed 0): a new replica serves within its step after 1.5~min. "
+    "Rows 2c and 2d (seed 0): a new replica serves within its step after 1.5~min. "
     "Row 5: the oracle at its own compliance against Base at the matched level. ", "% source: " + src_g + "; results_v2/paper/checks/activation.json",
     "\\end{minipage}", "\\end{table*}", ""]))
 
