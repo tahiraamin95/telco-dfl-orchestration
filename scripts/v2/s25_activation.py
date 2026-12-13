@@ -58,6 +58,8 @@ def main():
                     continue
                 est[(tag, m, "energy")] = frontier_at(W, fr, lv, "energy_kwh", "compliant", 1000)
                 est[(tag, m, "starts")] = frontier_at(W, fr, lv, "starts", None, 1)
+                est[(tag, m, "grid")] = frontier_at(W, fr, lv, "grid_kwh", "compliant", 1000)
+                est[(tag, m, "cost")] = frontier_at(W, fr, lv, "cost", None, 1)
                 grid[f"day{f}_{tag}_{m}"] = {f"{mg:+.3f}": float(100 * x.compliant.sum() / x.requests.sum()) for mg, x in zip(mgs, fr)}
         if not any(k[0] == "act" for k in est):
             continue
@@ -77,7 +79,7 @@ def main():
         r = {}
         for tag in ("act", "bound"):
             for a, b in (("M4u", "M4"), ("M6u", "M6"), ("M6", "M4")):
-                for k in ("energy", "starts"):
+                for k in ("energy", "starts", "grid", "cost"):
                     if (tag, a, k) in est and (tag, b, k) in est:
                         rel = 100 * (est[(tag, a, k)] / est[(tag, b, k)] - 1)
                         lo, hi, share = ci(rel)

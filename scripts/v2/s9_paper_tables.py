@@ -33,8 +33,13 @@ def pc(x, d=2, sign=True):
     return "$" + s.replace("-", "-") + "$"
 
 
+def nz0(x, d):
+    t = f"{x:.{d}f}"
+    return t.lstrip("-") if float(t) == 0 else t
+
+
 def ci(lo, hi, d=2):
-    return f"[${lo:.{d}f}$, ${hi:.{d}f}$]"
+    return f"[${nz0(lo, d)}$, ${nz0(hi, d)}$]"
 
 
 def pval(p):
@@ -75,6 +80,8 @@ tt = pd.read_csv(PF / "tuned_table.csv")
 sf = pd.read_csv(R / "tables" / "final_solar_first.csv").set_index("method")
 src_a = "results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv (scope pooled_6_4_2, level tuned); tuned_table.csv; results_v2/tables/final_solar_first.csv"
 rows = []
+st_a = pd.read_csv(R / "step3_tail_stats.csv")
+st_a = st_a[st_a.quantity == "regret"].set_index("method")
 for m in ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "OR"]:
     g = lambda met: isov("pooled_6_4_2", m, "tuned", met)["value"]
     mg = tt[tt.method == m].margin
@@ -84,17 +91,19 @@ for m in ["M0", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "OR"]:
              st=g("replica_starts"), ev=ev)
     for k, x in v.items():
         fact(f"A.{m}.{k}", x, src_a)
-    rows.append(f"{N[m]} & {marg} & ${v['slo']:.2f}$ & ${v['e']:.3f}$ & ${v['gr']:.3f}$ & ${v['cost']:.0f}$ & ${v['cs']:.1f}$ & ${v['st']:.1f}$ & ${v['ev']:.1f}$\\\\")
+    w5 = "n/a" if m == "OR" else f"${100 * st_a.loc[m, 'worst5_share_of_total']:.0f}$"
+    rows.append(f"{N[m]} & {marg} & ${v['slo']:.2f}$ & ${v['e']:.3f}$ & ${v['gr']:.3f}$ & ${v['cost']:.0f}$ & ${v['cs']:.1f}$ & ${v['st']:.1f}$ & ${v['ev']:.1f}$ & {w5}\\\\")
 write("tab_overview", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{All methods at their validation-tuned margins, pooled over the three test days. Energy and grid energy are in kWh per 1{,}000 on-time requests. Cost terms are in cost units per window. Solar-first events are per 1{,}000 steps.}",
+    "\\caption{All methods at their validation-tuned margins, pooled over the three test days. Energy and grid energy are in kWh per 1{,}000 on-time requests. Cost terms are in cost units per window. Solar-first events are per 1{,}000 steps. The last column is the share of total regret against the oracle that falls in the worst 5\\% of steps.}",
     "\\label{tab:overview}", "\\footnotesize", "\\setlength{\\tabcolsep}{5pt}",
-    "\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\hline",
-    "Method & Margin $m$ & SLO compl. (\\%) & Energy & Grid energy & Total cost & SLO-violation cost & Starts per window & Solar-first events\\\\",
+    "\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\hline",
+    "& Margin & SLO & & Grid & Total & SLO-viol. & Starts per & Solar-first & Worst-5\\% \\\\",
+    "Method & $m$ & compl. (\\%) & Energy & energy & cost & cost & window & events & regret (\\%)\\\\",
     "\\hline", *rows, "\\hline", "\\end{tabular}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
     "Margins are chosen on pilot validation by lowest mean cost; the oracle has no margin. "
-    "Compliance differs between methods here, so energy values in this table are not compared at equal SLO. ", "% source: " + src_a,
+    "Compliance differs between methods here, so energy values in this table are not compared at equal SLO. ", "% source: " + src_a + "; results_v2/step3_tail_stats.csv",
     "\\end{minipage}", "\\end{table*}", ""]))
 # % comment for source goes into the paper next to the table
 
@@ -108,19 +117,28 @@ for sc, _ in SC[:3]:
     fact(f"B.sigma.{f}", 100 * est.loc[f, "matched_level"], "estimability.csv")
 lv.append("per day")
 lines.append(" & ".join(lv) + "\\\\")
-for m in ["M4", "M5", "M6", "M7"]:
-    cells = [f"{N[m]} energy"]
+iso_m = pd.read_csv(FT / "analysis_perfold_f6_4_2_m5m" / "iso_slo.csv")
+cmp_m = pd.read_csv(FT / "analysis_perfold_f6_4_2_m5m" / "comparisons.csv")
+for m in ["M4", "M5", "M5m", "M6", "M7"]:
+    cells = [f"{N.get(m, 'Matched Acc-head')} energy"]
     for sc, _ in SC:
-        v = isov(sc, m, "matched", "endpoint")["value"]
+        if m == "M5m":
+            v = iso_m[(iso_m.scope == sc) & (iso_m.method == "M5") & (iso_m.level == "matched") & (iso_m.metric == "endpoint")].iloc[0]["value"]
+        else:
+            v = isov(sc, m, "matched", "endpoint")["value"]
         fact(f"B.{sc}.{m}", v, src_b)
         cells.append(f"${v:.4f}$")
     lines.append(" & ".join(cells) + "\\\\")
 lines.append("\\hline")
-for c, lab in [("M6-M5", "DFL-head vs Acc-head (primary)"), ("M6-M4", "DFL-head vs Base"), ("M5-M4", "Acc-head vs Base"),
-               ("M7-M6", "DFL+CVaR vs DFL-head"), ("M7-M5", "DFL+CVaR vs Acc-head")]:
+for c, lab in [("M6-M5", "DFL-head vs Acc-head (primary)"), ("M6-M5m", "DFL-head vs matched Acc-head"), ("M6-M4", "DFL-head vs Base"),
+               ("M5-M4", "Acc-head vs Base"), ("M7-M6", "DFL+CVaR vs DFL-head"), ("M7-M5", "DFL+CVaR vs Acc-head"),
+               ("M7-M5m", "DFL+CVaR vs matched Acc-head")]:
     cells, pcells = [lab + ", \\%"], ["\\quad $p$"]
     for sc, _ in SC:
-        r = crow(sc, c)
+        if c.endswith("M5m"):
+            r = cmp_m[(cmp_m.scope == sc) & (cmp_m.comparison == c[:-1]) & (cmp_m.metric == "endpoint") & (cmp_m.level == "matched")].iloc[0]
+        else:
+            r = crow(sc, c)
         v, lo, hi = rel_ci(r)
         fact(f"B.{sc}.{c}", v, src_b); fact(f"B.{sc}.{c}.lo", lo, src_b); fact(f"B.{sc}.{c}.hi", hi, src_b)
         fact(f"B.{sc}.{c}.p", r["p"], src_b)
@@ -147,8 +165,8 @@ write("tab_main", "\n".join([
     "Per-day intervals resample the 13 windows of the day (block bootstrap, $B=10{,}000$); pooled intervals resample days and then windows. "
     "The MDE is $(z_{0.975}+z_{0.8})$ times the standard error implied by the interval, $(\\mathrm{hi}-\\mathrm{lo})/(2z_{0.975})$. "
     "All $p$ values are two-sided bootstrap values, $2\\min(\\Pr[\\hat\\Delta^\\ast\\ge0],\\Pr[\\hat\\Delta^\\ast\\le0])$, and are not adjusted; the Holm correction applies to the secondary metrics of Table~\\ref{tab:secondary}. "
-    "The MDE is computed after the results as a descriptive aid. The intervals do not include the error of the interpolation in~\\eqref{eq:iso}. "
-    "Acc-head is the head fixed in advance; Table~\\ref{tab:m5m} gives the matched Acc-head. ", "% source: " + src_b,
+    "The intervals do not include the error of the interpolation in~\\eqref{eq:iso}. "
+    "Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\\ref{sec:matched}. ", "% source: " + src_b + "; analysis_perfold_f6_4_2_m5m (matched Acc-head)",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ C: secondary metrics
@@ -159,28 +177,32 @@ mets = [("endpoint", "Energy (primary)"), ("grid_kwh_per_1k", "Grid energy"),
         ("c_energy", "Energy term"), ("c_grid", "Grid term"), ("c_slo", "SLO-violation term"),
         ("c_start", "Start-up term"), ("cost", "Total cost"), ("replica_starts", "Replica starts"),
         ("gpu_hours", "GPU-hours"), ("solar_used_kwh", "Solar used"), ("solar_wasted_kwh", "PV curtailed")]
+cam = pd.read_csv(FT / "analysis_f6_4_2_m5m" / "comparisons.csv")
+cam = cam[(cam.scope == "pooled_6_4_2") & (cam.level == "matched")]
 lines = []
 for met, lab in mets:
     cells = [lab]
-    for c in ["M6-M5", "M7-M5"]:
-        r = ca[(ca.comparison == c) & (ca.metric == met)].iloc[0]
+    for c in ["M6-M5", "M6-M5m", "M7-M5"]:
+        src_df = cam if c == "M6-M5m" else ca
+        r = src_df[(src_df.comparison == c.replace("M5m", "M5")) & (src_df.metric == met)].iloc[0]
         v, lo, hi = rel_ci(r)
         p = r["p"] if met == "endpoint" else r["p_holm"]
         for k, x in [("", v), (".lo", lo), (".hi", hi), (".p", p)]:
             fact(f"C.{c}.{met}{k}", x, src_c)
-        cells += [f"${v:+.1f}$ {ci(lo, hi, 1)}", pval(p)]
+        cells += [(f"${v:+.1f}$" if float(f"{v:.1f}") != 0 else "$0.0$") + f" {ci(lo, hi, 1)}", pval(p)]
     lines.append(" & ".join(cells) + "\\\\")
 write("tab_secondary", "\n".join([
-    "\\begin{table}[!tbp]", "\\centering",
-    "\\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference from Acc-head with 95\\% interval and Holm-adjusted $p$ value.}",
-    "\\label{tab:secondary}", "\\footnotesize", "\\setlength{\\tabcolsep}{2pt}",
-    "\\fitcol{\\begin{tabular}{@{}lrrrr@{}}", "\\hline",
-    "Metric & DFL-head & $p$ & DFL+CVaR & $p$\\\\", "\\hline", *lines, "\\hline", "\\end{tabular}}", "\\par\\smallskip",
-    "\\begin{minipage}{\\columnwidth}\\footnotesize",
+    "\\begin{table*}[!t]", "\\centering",
+    "\\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference with 95\\% interval and Holm-adjusted $p$ value.}",
+    "\\label{tab:secondary}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
+    "\\begin{tabular}{@{}lrrrrrr@{}}", "\\hline",
+    "& \\multicolumn{2}{c}{DFL-head vs Acc-head} & \\multicolumn{2}{c}{DFL-head vs matched Acc-head} & \\multicolumn{2}{c}{DFL+CVaR vs Acc-head}\\\\",
+    "Metric & Difference & $p$ & Difference & $p$ & Difference & $p$\\\\", "\\hline", *lines, "\\hline", "\\end{tabular}", "\\par\\smallskip",
+    "\\begin{minipage}{\\textwidth}\\footnotesize",
     "Energy and grid energy are per 1{,}000 on-time requests; the energy row is the primary endpoint and carries its unadjusted $p$. In each column, all other rows form one Holm family. "
     "Cost terms are defined in~\\eqref{eq:cost}; the start-up term is proportional to the replica starts. "
-    "Acc-head is the head fixed in advance; Table~\\ref{tab:m5m} gives the matched Acc-head. ", "% source: " + src_c,
-    "\\end{minipage}", "\\end{table}", ""]))
+    "Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\\ref{sec:matched}. ", "% source: " + src_c + "; analysis_f6_4_2_m5m/comparisons.csv",
+    "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ G: ablation
 src_g = ("results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_dense/matched.csv; "
@@ -217,6 +239,14 @@ for m, lab in [("M4", "(2a) Start-up awareness off, Base"), ("M6", "(2b) Start-u
                  ("cost", 100 * r_['cost'].rel)]:
         fact(f"G.unaware.{m}.{k}", x, src_g)
     abl.append((lab, f"{N[m]}, aware", cells))
+# (2c), (2d): within-step activation (post hoc, seed 0), scripts/v2/s25_activation.py
+actj = json.loads((OUT / "checks" / "activation.json").read_text())["compare"]["pooled"]
+for m, lab in [("M4", "(2c) As 2a, within-step activation"), ("M6", "(2d) As 2b, within-step activation")]:
+    q = {k: actj[f"act_{m}u-{m}_{k}"] for k in ("energy", "grid", "cost", "starts")}
+    for k, x in q.items():
+        fact(f"G.act.{m}.{k}", x["rel"], "results_v2/paper/checks/activation.json")
+    abl.append((lab, f"{N[m]}, aware", [f"${q['energy']['rel']:+.1f}$ {ci(*q['energy']['ci'], 1)}", f"${q['grid']['rel']:+.1f}$", "matched",
+                                         f"${q['cost']['rel']:+.1f}$ {ci(*q['cost']['ci'], 1)}", f"${q['starts']['rel']:+.0f}$ {ci(*q['starts']['ci'], 0)}"]))
 # (3),(4) relative to M6 at matched level
 for c, lab, inv in [("M6-M5", "(3) Acc-head instead of DFL-head", True),
                     ("M7-M6", "(4) CVaR, reserve and own trial: DFL+CVaR", False)]:
@@ -259,10 +289,11 @@ write("tab_ablation", "\n".join([
     "% Future rows (not run): solar-unaware routing; perfect demand forecast only; perfect PV forecast only.",
     "\\hline", "\\end{tabular}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Row 1 compares both methods at their tuned margins and is descriptive; its reference is Base, so Reactive uses 9.3\\% more energy than Base, which is the same gap as Base using 8.5\\% less than Reactive ($1/(1-0.085)\\approx1.093$). Rows 2a and 2b compare energy and starts at the matched level; "
-    "$^{b}$grid energy, SLO compliance and total cost are at equal margin 0 instead, because the ablation ran only margins $\\{-0.1,0,0.1\\}$. "
+    "Row 1 compares both methods at their tuned margins and is descriptive; its reference is Base, so Reactive uses 9.3\\% more energy than Base, which is the same gap as Base using 8.5\\% less than Reactive ($1/(1-0.085)\\approx1.093$). "
+    "Rows 2a and 2b are at the matched level, on the six margins $\\{-0.1,-0.05,-0.025,0,0.05,0.1\\}$ for both the aware and the unaware planner. "
+    "Rows 2c and 2d are post hoc (seed 0, five margins): a new replica loads in 1.5~min and serves within the same step. "
     "Rows 3 and 4 are at the matched level, where compliance is equal by construction. Row 5 compares the oracle, which has no safety margin, "
-    "at the SLO compliance shown, against Base at the matched level. ", "% source: " + src_g,
+    "at the SLO compliance shown, against Base at the matched level. ", "% source: " + src_g + "; results_v2/paper/checks/activation.json",
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ H: sensitivity
@@ -315,6 +346,36 @@ for sfx, key, lab in [("", "orig", "Acc-head"), ("_m5m", "m5m", "matched Acc-hea
         q = cp[cp.metric == met].iloc[0]
         fact(f"H.nopilot.{key}.{met}", 100 * q.rel, src_np); fact(f"H.nopilot.{key}.{met}.p_holm", q.p_holm, src_np)
     H.append(("Without the pilot: days 4 and 2 pooled", f"DFL-head vs {lab}", f"${v:+.2f}$ {ci(lo, hi)}", "post hoc"))
+# post hoc analysis checks (review round 2): denser grid, resampling, work-based measure
+CK = OUT / "checks"
+dg = json.loads((CK / "dense_grid.json").read_text())["dense"]
+for c, lab in [("M6-M5", "Acc-head"), ("M6-M5m", "matched Acc-head")]:
+    q = dg[c]["pooled"]
+    H.append(("Nine-margin grid (pooled)", f"DFL-head vs {lab}", f"${q['rel']:+.2f}$ {ci(q['ci_lo'], q['ci_hi'])}", "post hoc"))
+rs = json.loads((CK / "resampling.json").read_text())["schemes"]
+rsm = json.loads((CK / "resampling_m5m.json").read_text())["schemes"]
+q = rs["B_crossed"]["M6-M5"]
+H.append(("Same PV dates drawn for all days (pooled)", "DFL-head vs Acc-head", f"${q['rel']:+.2f}$ {ci(q['ci_lo'], q['ci_hi'])}", "post hoc"))
+for qq, lab in [(rs["C_days_fixed"]["M6-M5"], "Acc-head"), (rsm["C_days_fixed"]["M6-M5"], "matched Acc-head")]:
+    H.append(("Workload days held fixed (pooled)", f"DFL-head vs {lab}", f"${qq['rel']:+.2f}$ {ci(qq['ci_lo'], qq['ci_hi'])}", "post hoc"))
+wmj = json.loads((CK / "work_measure.json").read_text())["compare"]
+for c, lab in [("M6-M5", "Acc-head"), ("M6-M5m", "matched Acc-head")]:
+    q = wmj[c]["pooled"]
+    H.append(("Energy per work served on time (pooled)", f"DFL-head vs {lab}", f"${q['rel']:+.2f}$ {ci(*q['ci'])}", "post hoc"))
+# post hoc model checks on day 2, seed 0 (scripts/v2/s21_extra.py)
+ex = json.loads((CK / "extra_runs.json").read_text())
+fmt = lambda q: f"${(0.0 if abs(q['rel']) < 0.005 else q['rel']):+.2f}$ {ci(*q['ci'])}".replace("+0.00", "0.00")
+H.append(("Original setting, day 2, seed 0", "DFL-head vs matched Acc-head", fmt(ex["sizing"]["original"]["M6-M5m"]), "reference"))
+for tag, lab in [("sizing", "Sizing without day 2"), ("sens_cu2", "SLO penalty $\\times 2$"), ("sens_idle05", "Idle power $\\times 0.5$"),
+                 ("sens_head12", "Capacity headroom 1.2"), ("sens_speed08", "Replica throughput $\\times 0.8$"),
+                 ("sens_scen32", "32 scenarios"), ("sens_rho08", "Scenarios varying over the horizon ($\\rho=0.8$)")]:
+    H.append((f"{lab}, day 2, seed 0", "DFL-head vs matched Acc-head", fmt(ex[tag]["variant"]["M6-M5m"]), "post hoc"))
+H.append(("Original setting, day 2, seed 0", "DFL+CVaR vs DFL-head", fmt(ex["sens_scen32"]["original"]["M7-M6"]), "reference"))
+for tag, lab in [("sens_scen32", "32 scenarios"), ("sens_rho08", "Scenarios varying over the horizon ($\\rho=0.8$)")]:
+    H.append((f"{lab}, day 2, seed 0", "DFL+CVaR vs DFL-head", fmt(ex[tag]["variant"]["M7-M6"]), "post hoc"))
+nwj = json.loads((CK / "noweather.json").read_text())["matched"]["nw_M6-M5m"]["pooled"]
+H.append(("No weather inputs (pooled)", "DFL-head vs matched Acc-head", f"${nwj['dE']:+.2f}$ {ci(*nwj['dE_ci'])}", "post hoc"))
+src_np += "; results_v2/paper/checks/{dense_grid,resampling,resampling_m5m,work_measure,extra_runs,noweather}.json"
 # reviewer item 2 (post hoc): sizing without test day 2 (scripts/v2/s11_sizing_check.py)
 szc = json.loads((OUT / "checks" / "sizing_check.json").read_text())
 src_sz = "results_v2/paper/checks/sizing_check.json (scripts/v2/s11_sizing_check.py)"
@@ -333,7 +394,11 @@ write("tab_sensitivity", "\n".join([
     "Warm-up: $\\omega=0.1$ (1.5~min) with the delay unchanged. Doubled solar: PV ratio 4, heads not retrained, matched level set anew on validation. "
     "Weather: dates classed by a daily clear-sky index; tertiles were used because a fixed-threshold class had fewer than 3 dates. "
     "Coarser grid: the 6-margin grid without $-0.05$. Lowest common level: the lowest SLO compliance that both methods reach on every day. "
-    "Without the pilot: the primary comparison pooled over test days 4 and 2, with the pilot day 6 left out. ", "% source: " + src_h + "; " + src_np,
+    "Without the pilot: the primary comparison pooled over test days 4 and 2, with the pilot day 6 left out. "
+    "Nine-margin grid: the seven margins plus $-0.025$ and $+0.05$. Same PV dates: one PV-date resample shared by the three days. Days held fixed: windows resampled within each day, days not resampled. "
+    "Day-2 checks: seed 0 for both methods, at $\\sigma^\\ast$ of day 2. The exception is idle power $\\times 0.5$, where DFL-head does not reach $\\sigma^\\ast$ and both methods are compared at the compliance of Base at margin 0. "
+    "Idle power $\\times 0.5$ keeps the full-load power unchanged. Throughput $\\times 0.8$ keeps the power per replica and rebuilds the fleet and PV sizing. "
+    "Varying scenarios: the quantile level of each scenario follows an AR(1) process over the lead times. No weather inputs: the PV forecaster refit on past PV only, with the trained heads applied unchanged. ", "% source: " + src_h + "; " + src_np,
     "\\end{minipage}", "\\end{table*}", ""]))
 
 # ------------------------------------------------------------------ I: accuracy vs decision

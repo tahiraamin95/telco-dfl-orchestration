@@ -1,29 +1,30 @@
-\begin{table}[!tbp]
+\begin{table*}[!t]
 \centering
-\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference from Acc-head with 95\% interval and Holm-adjusted $p$ value.}
+\caption{Secondary metrics at the matched SLO level, pooled over the three test days: percentage difference with 95\% interval and Holm-adjusted $p$ value.}
 \label{tab:secondary}
 \footnotesize
-\setlength{\tabcolsep}{2pt}
-\fitcol{\begin{tabular}{@{}lrrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
 \hline
-Metric & DFL-head & $p$ & DFL+CVaR & $p$\\
+& \multicolumn{2}{c}{DFL-head vs Acc-head} & \multicolumn{2}{c}{DFL-head vs matched Acc-head} & \multicolumn{2}{c}{DFL+CVaR vs Acc-head}\\
+Metric & Difference & $p$ & Difference & $p$ & Difference & $p$\\
 \hline
-Energy (primary) & $-0.2$ [$-0.8$, $0.3$] & $0.57$ & $+0.2$ [$-0.5$, $0.6$] & $0.51$\\
-Grid energy & $-0.2$ [$-1.0$, $0.4$] & $1.00$ & $+0.2$ [$-0.8$, $0.8$] & $1.00$\\
-Energy term & $-0.1$ [$-0.7$, $0.4$] & $1.00$ & $+0.2$ [$-0.5$, $0.7$] & $1.00$\\
-Grid term & $-0.1$ [$-0.9$, $0.5$] & $1.00$ & $+0.2$ [$-0.7$, $0.7$] & $1.00$\\
-SLO-violation term & $-10.8$ [$-15.2$, $-6.6$] & $<0.001$ & $-5.7$ [$-13.3$, $0.2$] & $0.46$\\
-Start-up term & $+4.6$ [$-0.8$, $9.3$] & $0.89$ & $+6.0$ [$0.8$, $11.1$] & $0.28$\\
-Total cost & $-0.8$ [$-1.6$, $-0.2$] & $0.03$ & $-0.2$ [$-1.5$, $0.7$] & $1.00$\\
-Replica starts & $+4.6$ [$-0.8$, $9.3$] & $0.89$ & $+6.0$ [$0.8$, $11.1$] & $0.28$\\
-GPU-hours & $-0.4$ [$-1.7$, $0.8$] & $1.00$ & $+0.7$ [$-1.0$, $1.7$] & $1.00$\\
-Solar used & $-0.2$ [$-0.5$, $0.1$] & $1.00$ & $+0.3$ [$0.0$, $0.5$] & $0.46$\\
-PV curtailed & $+0.9$ [$-0.3$, $2.5$] & $1.00$ & $-1.4$ [$-2.9$, $-0.0$] & $0.46$\\
+Energy (primary) & $-0.2$ [$-0.8$, $0.3$] & $0.57$ & $0.0$ [$-0.1$, $0.1$] & $0.74$ & $+0.2$ [$-0.5$, $0.6$] & $0.51$\\
+Grid energy & $-0.2$ [$-1.0$, $0.4$] & $1.00$ & $0.0$ [$-0.1$, $0.2$] & $1.00$ & $+0.2$ [$-0.8$, $0.8$] & $1.00$\\
+Energy term & $-0.1$ [$-0.7$, $0.4$] & $1.00$ & $0.0$ [$-0.1$, $0.2$] & $1.00$ & $+0.2$ [$-0.5$, $0.7$] & $1.00$\\
+Grid term & $-0.1$ [$-0.9$, $0.5$] & $1.00$ & $+0.1$ [$-0.1$, $0.3$] & $1.00$ & $+0.2$ [$-0.7$, $0.7$] & $1.00$\\
+SLO-violation term & $-10.8$ [$-15.2$, $-6.6$] & $<0.001$ & $-4.1$ [$-10.4$, $0.4$] & $1.00$ & $-5.7$ [$-13.3$, $0.2$] & $0.46$\\
+Start-up term & $+4.6$ [$-0.8$, $9.3$] & $0.89$ & $+0.3$ [$-3.9$, $5.3$] & $1.00$ & $+6.0$ [$0.8$, $11.1$] & $0.28$\\
+Total cost & $-0.8$ [$-1.6$, $-0.2$] & $0.03$ & $-0.2$ [$-0.5$, $0.0$] & $0.96$ & $-0.2$ [$-1.5$, $0.7$] & $1.00$\\
+Replica starts & $+4.6$ [$-0.8$, $9.3$] & $0.89$ & $+0.3$ [$-3.9$, $5.3$] & $1.00$ & $+6.0$ [$0.8$, $11.1$] & $0.28$\\
+GPU-hours & $-0.4$ [$-1.7$, $0.8$] & $1.00$ & $+0.1$ [$-0.2$, $0.3$] & $1.00$ & $+0.7$ [$-1.0$, $1.7$] & $1.00$\\
+Solar used & $-0.2$ [$-0.5$, $0.1$] & $1.00$ & $0.0$ [$-0.2$, $0.1$] & $1.00$ & $+0.3$ [$0.0$, $0.5$] & $0.46$\\
+PV curtailed & $+0.9$ [$-0.3$, $2.5$] & $1.00$ & $+0.2$ [$-0.4$, $1.0$] & $1.00$ & $-1.4$ [$-2.9$, $0.0$] & $0.46$\\
 \hline
-\end{tabular}}
+\end{tabular}
 \par\smallskip
-\begin{minipage}{\columnwidth}\footnotesize
-Energy and grid energy are per 1{,}000 on-time requests; the energy row is the primary endpoint and carries its unadjusted $p$. In each column, all other rows form one Holm family. Cost terms are defined in~\eqref{eq:cost}; the start-up term is proportional to the replica starts. Acc-head is the head fixed in advance; Table~\ref{tab:m5m} gives the matched Acc-head. 
-% source: results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S)
+\begin{minipage}{\textwidth}\footnotesize
+Energy and grid energy are per 1{,}000 on-time requests; the energy row is the primary endpoint and carries its unadjusted $p$. In each column, all other rows form one Holm family. Cost terms are defined in~\eqref{eq:cost}; the start-up term is proportional to the replica starts. Acc-head is the head fixed in advance; the matched Acc-head is the fairness check of Section~\ref{sec:matched}. 
+% source: results_v2/ft/analysis_f6_4_2/comparisons.csv (scope pooled_6_4_2, level matched; Holm family S); analysis_f6_4_2_m5m/comparisons.csv
 \end{minipage}
-\end{table}
+\end{table*}
