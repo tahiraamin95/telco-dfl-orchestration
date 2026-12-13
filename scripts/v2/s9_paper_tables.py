@@ -286,7 +286,7 @@ write("tab_ablation", "\n".join([
     "% Future rows (not run): solar-unaware routing; perfect demand forecast only; perfect PV forecast only.",
     "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\textwidth}\\footnotesize",
-    "Energy per 1{,}000 on-time requests. Row 1 is descriptive, at tuned margins; with Base as reference, $+9.3$\\% equals $-8.5$\\% for Base against Reactive. "
+    "Energy per 1{,}000 on-time requests. Row 1 is at tuned margins; with Base as reference, $+9.3$\\% equals $-8.5$\\% for Base against Reactive. "
     "Rows 2a to 4 are at the matched level; rows 2a and 2b use six margins near $\\sigma^\\ast$. "
     "Rows 2c and 2d are post hoc (seed 0): a new replica serves within its step after 1.5~min. "
     "Row 5: the oracle at its own compliance against Base at the matched level. ", "% source: " + src_g + "; results_v2/paper/checks/activation.json",
@@ -415,7 +415,7 @@ write("tab_accuracy", "\n".join([
     "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\columnwidth}\\footnotesize",
     "Demand pinball loss is in the demand units of Section~\\ref{sec:model}; PV pinball loss is in kWh per kWp over daylight steps. Calibration error is the mean absolute gap between nominal and observed quantile coverage. "
-    "Cost is per window and energy is in kWh per 1{,}000 on-time requests. The rank correlations use seven methods and are descriptive. Scores are those of the raw head quantiles, before the margin or the adaptive reserve; DFL+CVaR uses a different DFL trial than DFL-head (Section~\\ref{sec:approach}), so their scores differ. ", "% source: " + src_i,
+    "Cost is per window and energy is in kWh per 1{,}000 on-time requests. Scores are those of the raw head quantiles, before the margin or the adaptive reserve; DFL+CVaR uses a different DFL trial than DFL-head (Section~\\ref{sec:approach}), so their scores differ. ", "% source: " + src_i,
     "\\end{minipage}", "\\end{table}", ""]))
 
 # ------------------------------------------------------------------ J: computational cost
