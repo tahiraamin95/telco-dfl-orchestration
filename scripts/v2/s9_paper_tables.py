@@ -139,7 +139,7 @@ for c, lab in [("M6-M5", "DFL-head vs Acc-head (primary)"), ("M6-M4", "DFL-head 
         lines.append(" & ".join(md) + "\\\\")
 write("tab_main", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Energy at the matched SLO level $\\sigma^\\ast$ per test day and pooled (primary endpoint, kWh per 1{,}000 on-time requests). Differences are in percent with 95\\% bootstrap intervals and two-sided $p$ values. MDE is the minimum detectable effect of the primary comparison at $\\alpha=0.05$ and 80\\% power.}",
+    "\\caption{Energy at the matched SLO level $\\sigma^\\ast$ per test day and pooled (primary endpoint, kWh per 1{,}000 on-time requests). Differences are in percent with 95\\% bootstrap intervals and two-sided $p$ values. MDE is an approximate minimum detectable effect of the primary comparison, derived from the interval width ($\\alpha=0.05$, 80\\% power).}",
     "\\label{tab:main}", "\\footnotesize", "\\setlength{\\tabcolsep}{5pt}",
     "\\begin{tabular}{@{}lllll@{}}", "\\hline", "& Day 6 (pilot) & Day 4 & Day 2 & Pooled\\\\", "\\hline",
     *lines, "\\hline", "\\end{tabular}", "\\par\\smallskip",
@@ -183,7 +183,7 @@ write("tab_secondary", "\n".join([
     "\\end{minipage}", "\\end{table}", ""]))
 
 # ------------------------------------------------------------------ G: ablation
-src_g = ("results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_all/matched.csv and equal_margin.csv; "
+src_g = ("results_v2/ft/analysis_perfold_f6_4_2/iso_slo.csv; ablation_startup_dense/matched.csv; "
          "analysis_f6_4_2/comparisons.csv; savings_breakdown.csv")
 P = "pooled_6_4_2"
 
@@ -202,26 +202,24 @@ for k, x in zip(["e", "g", "slo_pp", "cost", "st"], r1):
     fact(f"G.noforecast.{k}", x, src_g)
 abl.append(("(1) No forecast: Reactive instead of Base", "Base, tuned", [pc(r1[0], 1), pc(r1[1], 1), pc(r1[2], 2), pc(r1[3], 1), pc(r1[4], 1)]))
 # (2) start-up awareness off
-am = pd.read_csv(FT / "ablation_startup_all" / "matched.csv")
-ae = pd.read_csv(FT / "ablation_startup_all" / "equal_margin.csv")
+am = pd.read_csv(FT / "ablation_startup_dense" / "matched.csv")      # dense grid, all at the matched level
 for m, lab in [("M4", "(2a) Start-up awareness off, Base"), ("M6", "(2b) Start-up awareness off, DFL-head")]:
     c = f"{m}u-{m}"
-    e = am[(am.scope == P) & (am.comparison == c) & (am.metric == "endpoint")].iloc[0]
-    s = am[(am.scope == P) & (am.comparison == c) & (am.metric == "starts")].iloc[0]
-    eq = ae[(ae.scope == P) & (ae.comparison == c) & (ae.margin == 0.0)].set_index("metric")
+    r_ = {k: am[(am.scope == P) & (am.comparison == c) & (am.metric == k)].iloc[0] for k in ("endpoint", "grid_kwh_per_1k", "cost", "starts")}
+    e, s = r_["endpoint"], r_["starts"]
     cells = [f"${100 * e.rel:+.1f}$ {ci(100 * e.rel_ci_lo, 100 * e.rel_ci_hi, 1)}",
-             f"${100 * eq.loc['grid_kwh_per_1k', 'rel']:+.1f}$$^{{b}}$",
-             f"${100 * eq.loc['slo', 'diff']:+.2f}$$^{{b}}$",
-             f"${100 * eq.loc['cost', 'rel']:+.1f}$$^{{b}}$",
+             f"${100 * r_['grid_kwh_per_1k'].rel:+.1f}$",
+             "matched",
+             f"${100 * r_['cost'].rel:+.1f}$ {ci(100 * r_['cost'].rel_ci_lo, 100 * r_['cost'].rel_ci_hi, 1)}",
              f"${100 * s.rel:+.0f}$ {ci(100 * s.rel_ci_lo, 100 * s.rel_ci_hi, 0)}"]
     for k, x in [("e", 100 * e.rel), ("e.lo", 100 * e.rel_ci_lo), ("e.hi", 100 * e.rel_ci_hi), ("st", 100 * s.rel),
-                 ("g_m0", 100 * eq.loc['grid_kwh_per_1k', 'rel']), ("slo_pp_m0", 100 * eq.loc['slo', 'diff']),
-                 ("cost_m0", 100 * eq.loc['cost', 'rel'])]:
+                 ("st.lo", 100 * s.rel_ci_lo), ("st.hi", 100 * s.rel_ci_hi), ("g", 100 * r_['grid_kwh_per_1k'].rel),
+                 ("cost", 100 * r_['cost'].rel)]:
         fact(f"G.unaware.{m}.{k}", x, src_g)
     abl.append((lab, f"{N[m]}, aware", cells))
 # (3),(4) relative to M6 at matched level
 for c, lab, inv in [("M6-M5", "(3) Acc-head instead of DFL-head", True),
-                    ("M7-M6", "(4) CVaR planner added: DFL+CVaR", False)]:
+                    ("M7-M6", "(4) CVaR, reserve and own trial: DFL+CVaR", False)]:
     cells = []
     for met in ["endpoint", "grid_kwh_per_1k", None, "cost", "replica_starts"]:
         if met is None:
@@ -253,7 +251,7 @@ abl.append(("(5) Perfect forecasts: Oracle", "Base, matched", r5))
 lines = [f"{a} & {b} & " + " & ".join(c) + "\\\\" for a, b, c in abl]
 write("tab_ablation", "\n".join([
     "\\begin{table*}[!t]", "\\centering",
-    "\\caption{Ablation study. Each row changes one component and keeps everything else equal. Entries are percentage changes of the changed system against the stated reference (SLO compliance in percentage points), pooled over the three test days, with 95\\% intervals where available.}",
+    "\\caption{Ablation study. Each row changes one component, or in rows 1, 4 and 5 one group of components, and keeps everything else equal. Entries are percentage changes of the changed system against the stated reference (SLO compliance in percentage points), pooled over the three test days, with 95\\% intervals where available.}",
     "\\label{tab:ablation}", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}",
     "\\begin{tabular}{@{}llrrrrr@{}}", "\\hline",
     "Change & Reference & Energy per 1{,}000 & Grid energy per 1{,}000 & SLO compl. (pp) & Total cost & Starts\\\\", "\\hline",
@@ -361,7 +359,7 @@ write("tab_accuracy", "\n".join([
     "\\hline", "\\end{tabular}}", "\\par\\smallskip",
     "\\begin{minipage}{\\columnwidth}\\footnotesize",
     "Demand pinball loss is in the demand units of Section~\\ref{sec:model}; PV pinball loss is in kWh per kWp over daylight steps. Calibration error is the mean absolute gap between nominal and observed quantile coverage. "
-    "Cost is per window and energy is in kWh per 1{,}000 on-time requests. The rank correlations use seven methods and are descriptive. ", "% source: " + src_i,
+    "Cost is per window and energy is in kWh per 1{,}000 on-time requests. The rank correlations use seven methods and are descriptive. Scores are those of the raw head quantiles, before the margin or the adaptive reserve; DFL+CVaR uses a different DFL trial than DFL-head (Section~\\ref{sec:approach}), so their scores differ. ", "% source: " + src_i,
     "\\end{minipage}", "\\end{table}", ""]))
 
 # ------------------------------------------------------------------ J: computational cost
@@ -481,7 +479,7 @@ if all((p / f).exists() for p, f in [(PFm, "iso_slo.csv"), (PFm, "comparisons.cs
         *[f"{lab[k]} & {rows[k][0]} & {rows[k][1]}\\\\" for k in lab], "\\hline", "\\end{tabular}", "\\par\\smallskip",
         "\\begin{minipage}{\\textwidth}\\footnotesize",
         "Same matched level, interpolation, bootstrap and Holm families as Table~\\ref{tab:main} and Table~\\ref{tab:secondary}; "
-        "energy rows carry unadjusted $p$ values, cost-term rows Holm-adjusted ones. Worst-step shares are at each method's validation-tuned margin. ",
+        "energy rows carry unadjusted $p$ values, cost-term rows Holm-adjusted ones. For the matched Acc-head, the unadjusted $p$ values are 0.12 for the SLO-violation term and 0.08 for the total cost. Worst-step shares are at each method's validation-tuned margin. ",
         "% source: " + src_k, "\\end{minipage}", "\\end{table*}", ""]))
 json.dump(F, open(OUT / "facts.json", "w"), indent=1)
 print("facts:", len(F))

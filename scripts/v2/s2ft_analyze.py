@@ -1,5 +1,5 @@
 """Fast-track analysis: Step 2 pilot (fold 6), Step 3 (folds 6, 4, 2 pooled) and reduced Step 5.
-Criteria.
+Criteria: step2_solar_first.json.
 
   * iso-SLO primary endpoint (kWh per 1,000 SLO-compliant requests) of M4-M7: linear interpolation along each
     method's margin frontier {0, 0.1, 0.2} at the fold's matched level (tuned M4 at the pilot margin, compliance on the
@@ -29,9 +29,9 @@ AN = FTR / ("analysis" + MV.SFX)
 FT = OUT / "forecasts" / "ft"
 B = 10_000
 HEADS = ("M4", "M5", "M6", "M7")
-ORIG_GRID = (0.0, 0.1, 0.2)                     # fixed in advance test grid
+ORIG_GRID = (0.0, 0.1, 0.2)                     # fixed in advance test grid; extended by step3_margin_extension.json
 LEVELS = {"matched": None, "99.0": 0.990, "99.5": 0.995}
-FINE = (-0.05,)                                 # added to the M4-M6 test grid
+FINE = (-0.05,)                                 # (step3_margin_refinement.json): added to the M4-M6 test grid
 fmt_m = lambda mg: f"{mg:+.1f}" if abs(mg * 10 - round(mg * 10)) < 1e-9 else f"{mg:+.2f}"   # -0.05 -> '-0.05' (no label clash)
 
 
@@ -399,7 +399,7 @@ def main():
         # sensitivity: equal margin (descriptive) and lowest common level on the original grid (post hoc)
         lab = "post-hoc amendment (pilot fold 6 results seen,)" if 6 in fl else "fixed in advance "
         if any(data[f]["test"].margin.round(4).isin([round(x, 4) for x in FINE]).any() for f in fl):
-            lab += "; -0.05 added" + (" (pilot: post hoc)" if 6 in fl else "")
+            lab += "; -0.05 added (step3_margin_refinement.json" + ("; pilot: post hoc" if 6 in fl else "") + ")"
         if any(((data[f]["test"].method == "M7") & data[f]["test"].margin.round(4).isin([round(x, 4) for x in FINE])).any() for f in fl):
             lab += "; M7 at -0.05 added (" + ("; pilot: post hoc" if 6 in fl else "") + ")"
         for r in comp_rows:

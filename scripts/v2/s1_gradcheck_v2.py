@@ -1,4 +1,4 @@
-"""Step 1 (after fixes A and B): gradient checks.
+"""Step 1 (after fixes A and B): gradient checks, criteria in results_v2/.
 
 From one set of solves this script reports
   * the ORIGINAL check unchanged (results_v2/): eps = 1, pairs with

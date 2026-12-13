@@ -35,7 +35,7 @@ from teleorch.v2.instances import deployed_uniforms, scenarios  # noqa: E402
 from teleorch.v2.practical import PracticalPlanner  # noqa: E402
 
 torch.use_deterministic_algorithms(True, warn_only=True)
-DEV, DT = "cuda", torch.float32
+DEV, DT = os.environ.get("S2_DEV", "cuda"), torch.float32         # S2_DEV=cpu: CPU smoke tests only
 FC2 = OUT / "forecasts"
 FT = FC2 / "ft"
 MARGINS_FT = (0.0, 0.1, 0.2)
@@ -64,9 +64,24 @@ class Env:
         if os.environ.get("S2_PV_RATIO"):                               # solar-share sensitivity: PV sizing (truth + forecasts)
             import dataclasses as dc
             cfg = dc.replace(cfg, pv_ratio=float(os.environ["S2_PV_RATIO"]))
+        if os.environ.get("S2_CFG"):                                    # model sensitivities: JSON of Config fields
+            import dataclasses as dc
+            import json as _json
+            kw = {k: (tuple(v) if isinstance(v, list) else v) for k, v in _json.loads(os.environ["S2_CFG"]).items()}
+            cfg = dc.replace(cfg, **kw)
         self.cfg = cfg
+        if os.environ.get("S2_SPEED_SCALE"):                            # throughput sensitivity: replica speed x a, power per
+            import dataclasses as dc                                    # replica unchanged (e_dyn / a); fleet, capacity tables, budgets
+            import teleorch.system as tsys                              # and PV sizing all rebuilt from the scaled speed
+            a_ = float(os.environ["S2_SPEED_SCALE"])
+            tsys.SITES = tuple(dc.replace(s_, gpu=dc.replace(s_.gpu, speed=a_ * s_.gpu.speed)) for s_ in tsys.SITES)
         wl = self.wl = load_workload(cfg)
         self.sys = system_from_workload(cfg, wl)
+        if os.environ.get("S2_IDLE_SCALE"):                             # idle power x a, full-load power unchanged
+            import dataclasses as dc
+            a = float(os.environ["S2_IDLE_SCALE"])
+            s_ = self.sys
+            self.sys = dc.replace(s_, p_idle=a * s_.p_idle, e_dyn=s_.e_dyn + (1 - a) * s_.p_idle / s_.speed)
         self.D, self.R, self.Wp = wl.D.to_numpy(), wl.R.to_numpy(), wl.Wpre.to_numpy()
         sol = load_solar(cfg)
         self.pvdf = sol["pv"]
@@ -78,6 +93,15 @@ class Env:
         self.pp = PracticalPlanner(self.m, **PP_KW)
         self.H, self.K, self.S = cfg.horizon, self.sys.K, cfg.n_scenarios
         self.U = deployed_uniforms(np.load(FC / "copula_corr.npy"), self.S, self.K, DEV, DT)
+        if os.environ.get("S2_SCEN_RHO"):                               # (review A): latent normal scores follow an AR(1) over
+            from scipy.stats import norm as _n                          # the lead times (lag-1 correlation rho), cross-series copula
+            rho = float(os.environ["S2_SCEN_RHO"])                      # kept at each lead; lead 0 = the standard draws
+            from teleorch.scenarios import latent_uniforms
+            cr = np.load(FC / "copula_corr.npy")
+            z = _n.ppf(np.clip(np.stack([latent_uniforms(self.S, cr, 1 + self.K, seed=h) for h in range(self.H)]), 1e-6, 1 - 1e-6))
+            for h in range(1, self.H):
+                z[h] = rho * z[h - 1] + np.sqrt(1 - rho ** 2) * z[h]
+            self.U = torch.as_tensor(_n.cdf(z).transpose(1, 0, 2), dtype=DT, device=DEV)   # (S, H, 1+K)
         self.kwp = torch.as_tensor(self.sys.pv_kwp, dtype=DT, device=DEV)
         self.share = self.sys.nmax * self.sys.speed / np.sum(self.sys.nmax * self.sys.speed)
         self.ramp = np.maximum(2, np.round(cfg.max_ramp_frac * self.sys.nmax))
@@ -94,7 +118,7 @@ class Env:
         return self._pp_u
 
     def forecasts(self, name):
-        if name not in self.fc and "/" in name:                         # fast track: "f<fold>/<key>"
+        if name not in self.fc and "/" in name:                         # fast track: "f<fold>/<key>" (step2_fasttrack.json)
             fold, key = name.split("/")
             dem = FT / fold / f"demand_{key}.npy"
             pvf = FT / fold / f"pv_{key}.npy"
@@ -205,12 +229,12 @@ def erlang_c_t(n, a, N):
     return torch.where(ok, n * B / torch.where(ok, n - a * (1 - B), torch.ones_like(B)), torch.ones_like(B))
 
 
-def realise(env, n, n_next, D, R, wq, wp, PV, backlog):
+def realise(env, n, n_next, D, R, wq, wp, PV, backlog, starts=None, warm_mult=1.0):
     """Step accounting as cost.step (exact, integer n) with loads from the shared routing problem.
     All (L,) or (L, K) tensors (float64 accounting). Returns metrics dict and new backlog."""
     m, cfg = env.m, env.cfg
-    starts = (n_next - n).clamp(min=0.0)
-    warm = m.p_idle * cfg.warm_frac * starts
+    starts = (n_next - n).clamp(min=0.0) if starts is None else starts
+    warm = m.p_idle * cfg.warm_frac * starts * warm_mult
     d_eff = D + backlog
     tbl = env.pp.router.tables(wq.to(DT), wp.to(DT))
     ti = torch.arange(n.shape[0], device=DEV)
@@ -252,7 +276,33 @@ def realise(env, n, n_next, D, R, wq, wp, PV, backlog):
                ttft_p99_wsum=(tp * lam).sum(-1) / lam_tot * req_n, peak_grid_kw=grid.sum(-1),
                ttft_p99_max=tp.max(-1).values)
     out.update(solar_first(env, n, load, P, PV, wq, wp))
+    if LOG_SITES:                                                  # per-site state for the request-level replay
+        for k in range(n.shape[1]):
+            out[f"n{k}"], out[f"L{k}"] = n[:, k], load[:, k]
+        out["ffresh"], out["backlog_in"], out["unserved"] = ff, backlog, unserved
     return out, new_backlog
+
+
+ACT_DELAY = float(os.environ.get("S2_ACT_DELAY", "0"))              # (review 9): within-slot activation
+
+
+def realise_act(env, n, n_next, D, R, wq, wp, PV, backlog, delay):
+    """Within-slot activation: the replicas started for slot t+1 begin loading at the start of slot t and serve
+    from a fraction `delay` of slot t onward (not from the boundary). Slot t = part A (length delay: n ready replicas, the
+    loading replicas draw the warm-up energy of a full-slot start-up) + part B (n + starts serve). Shutdowns stay at the
+    boundary. Starts, start cost and warm-up energy are those of the boundary model; flows are time-weighted."""
+    s = (n_next - n).clamp(min=0.0)
+    oA, bA = realise(env, n, None, D, R, wq, wp, PV, backlog, starts=s, warm_mult=1.0 / delay)
+    oB, bB = realise(env, n + s, None, D, R, wq, wp, PV, backlog, starts=torch.zeros_like(s))
+    o = {}
+    for k in oA:
+        if k in ("starts", "c_start"):
+            o[k] = oA[k]
+        elif k in MAX_KEYS:
+            o[k] = torch.maximum(oA[k], oB[k])
+        else:
+            o[k] = delay * oA[k] + (1 - delay) * oB[k]
+    return o, delay * bA + (1 - delay) * bB
 
 
 SUM_KEYS = ("energy_kwh", "grid_kwh", "pv_avail_kwh", "pv_used_kwh", "requests", "compliant", "starts", "replica_h",
@@ -264,6 +314,9 @@ MAX_KEYS = ("peak_grid_kw", "ttft_p99_max")
 # Pure logging: the same realised numbers that are summed into the CSV row (sums asserted equal).
 STEP_KEYS = ("c_energy", "c_grid", "c_slo", "c_start", "energy_kwh", "grid_kwh", "pv_used_kwh", "pv_avail_kwh",
              "requests", "compliant", "viol_work", "starts")
+LOG_SITES = os.environ.get("S2_LOG_SITES") == "1"                  # extra per-site step columns (off by default)
+if LOG_SITES:
+    STEP_KEYS = STEP_KEYS + tuple(f"n{k}" for k in range(5)) + tuple(f"L{k}" for k in range(5)) + ("ffresh", "backlog_in", "unserved")
 LANE_KEYS = ("method", "fc", "margin", "cvar", "reserve", "seed", "policy", "window")
 
 
@@ -332,12 +385,24 @@ def min_on_lb(hist, cfg):
     return torch.maximum(torch.ones(Ln, K, device=DEV, dtype=DT), (hist[:, -1] - hist[:, -2]).clamp(min=0.0))
 
 
+def scenarios_h(qD, qP, U, kwp):
+    """scenarios with a latent uniform per lead time: U (S, H, 1+K)."""
+    from teleorch.scenarios import interp_quantiles_torch
+    N, H, Q = qD.shape
+    K, S = qP.shape[1], U.shape[0]
+    uD = U[:, :H, 0].unsqueeze(0).expand(N, S, H)
+    D_s = interp_quantiles_torch(qD[:, None].expand(N, S, H, Q), uD)
+    uP = U[:, :H, 1:].unsqueeze(0).expand(N, S, H, K)
+    PV_s = interp_quantiles_torch(qP.permute(0, 2, 1, 3)[:, None].expand(N, S, H, K, Q), uP)
+    return D_s.clamp(min=0.0), PV_s.clamp(min=0.0) * kwp
+
+
 def plan_lanes(env, qD, qP, n0, lb, cvar_w, prev, seeds, keys, t, policy, unaware=False):
     """Practical-planner plans for forecast lanes. qD (L, H, Q), qP (L, K, H, Q) torch; prev (L, H-1, K) or None.
     Restart policy R1: starts capacity-share, generous, prev shifted, prev shifted + seeded noise (or capacity-share
     start + noise at the first step). R3: best of 3 R1 runs (seeds s, s+1, s+2) by the exact objective."""
     pp = env.pp_unaware() if unaware else env.pp
-    D_s, PV_s = scenarios(qD, qP, env.U, env.kwp)
+    D_s, PV_s = scenarios(qD, qP, env.U, env.kwp) if env.U.dim() == 2 else scenarios_h(qD, qP, env.U, env.kwp)
     D_s, PV_s = D_s * env.lane_scale[:, None, None], PV_s
     D_s = D_s + env.lane_res[:, None, None] * (torch.arange(env.H, device=DEV) >= 1).to(DT)[None, None]
     if unaware:      # capacity of step t+1+h sized with the scenarios of step t+h (1-step delay ignored)
@@ -437,7 +502,10 @@ def run_lanes(env, lanes, policy="R1", tag=None):
         wq, wp = env.D[t] / max(env.R[t], 1e-9), env.Wp[t] / max(env.R[t], 1e-9)
         PV = torch.as_tensor(np.stack([env.pv[l_["win"]["p0"] + (t - t0)] * sys_.pv_kwp for l_ in lanes]),
                              dtype=torch.float64, device=DEV)
-        o, backlog = realise(env, n_t, nxt, f(env.D[t]), f(env.R[t]), f(wq), f(wp), PV, backlog)
+        if ACT_DELAY:
+            o, backlog = realise_act(env, n_t, nxt, f(env.D[t]), f(env.R[t]), f(wq), f(wp), PV, backlog, ACT_DELAY)
+        else:
+            o, backlog = realise(env, n_t, nxt, f(env.D[t]), f(env.R[t]), f(wq), f(wp), PV, backlog)
         for k in SUM_KEYS:
             acc[k] += o[k].cpu().numpy()
         for k in MAX_KEYS:

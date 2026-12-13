@@ -1,5 +1,4 @@
-"""start-up-unaware ablation per fold and pooled over folds 6, 4, 2
-(fold 6 =). Same estimators as
+"""start-up-unaware ablation per fold and pooled over folds 6, 4, 2. Same estimators as
 s5_startup_ablation.py; pooled = hierarchical bootstrap (folds, then windows; mean of per-fold estimates, s2ft_analyze.combine).
 Folds whose ablation lanes are incomplete are skipped and listed.
   python scripts/v2/s5_startup_ablation_all.py -> results_v2/ft/ablation_startup_all/{equal_margin,matched}.csv, meta.json

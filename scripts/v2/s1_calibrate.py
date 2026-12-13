@@ -133,7 +133,7 @@ def main(n_inst=384, taus=(0.01, 0.03, 0.1, 0.3)):
 
 def choose():
     """tau = best validation regret Spearman among tau values passing the fixed in advance gradient
-    criteria; SLO-term scale overall and per season
+    criteria (results_v2/); SLO-term scale overall and per season
     -> results_v2/step1_slo_scale_by_season.csv."""
     import json
     s = pd.read_csv(OUT / "step1_surrogate_calibration.csv")

@@ -1,4 +1,4 @@
-"""Bracket rule: per (day, seed), does the M5m frontier bracket the day's
+"""bracket rule (step6_matched_acc_head.json): per (day, seed), does the M5m frontier bracket the day's
 matched level sigma*? Also reports the pilot-tuned M5m margins. Light CPU; reads finished CSVs only.
 Usage: m5m_bracket.py [folds, default 6,4,2]"""
 import sys

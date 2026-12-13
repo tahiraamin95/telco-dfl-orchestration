@@ -48,6 +48,8 @@ python scripts/v2/s11_sizing_check.py     # results_v2/paper/checks/sizing_check
 
 `run_all.sh` lists every stage in order, from the raw data to the analyses. The full run takes several days on one GPU, mainly for training the DFL heads and for the closed-loop evaluation. Every closed-loop job resumes from its CSV file. The oracle has a 60 s time limit per step, so it is reproducible only up to that limit.
 
+`run_posthoc.sh` then runs the post hoc checks of the paper: the denser margin grid, perfect forecasts through the shared planner, the request-level replay, the PV forecaster without weather inputs, the cost, power, throughput and scenario sensitivity checks, the start-up ablation on the dense grid, the 2x2 of training length and checkpoint rule, and within-slot activation. Their results are in `results_v2/ft/f<day>/closed_loop_test_<tag>.csv` and `results_v2/paper/checks/`.
+
 Raw data:
 - **Azure LLM inference traces 2024** (code and conversation, one week each): download `AzureLLMInferenceTrace_code_1week.csv` and `AzureLLMInferenceTrace_conv_1week.csv` from <https://github.com/Azure/AzurePublicDataset> into `data/raw/azure/`.
 - **PVGIS** hourly PV and **Open-Meteo** archived weather forecasts are downloaded by `scripts/02_download_solar.py`.

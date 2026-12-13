@@ -1,6 +1,6 @@
 """Result figures for the paper (Section VII), from existing result files only.
 
-Writes vector PDF + 600 dpi PNG previews to figures/.
+Writes vector PDF + 600 dpi PNG previews to the LaTeX template's figures/ folder.
 Colors match Fig. 1: DFL-head (M6) teal, Acc-head (M5) light blue, Base (M4) navy, DFL+CVaR (M7) amber,
 Reactive (M0) grey, oracle black.
 Run: CUDA_VISIBLE_DEVICES="".venv/Scripts/python.exe scripts/v2/s8_paper_figures.py
@@ -18,8 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 R = ROOT / "results_v2"
 FT = R / "ft"
 PF = FT / "analysis_perfold_f6_4_2"
-OUT = ROOT / "figures"
-OUT.mkdir(exist_ok=True)
+OUT = ROOT / "ACCESS_latex_template_20260513-1-1" / "ACCESS_latex_template_20260513" / "figures"
 
 COL = {"M0": "#7A8691", "M1": "#B9C0C7", "M2": "#9AA3AC", "M3": "#5E6872",
        "M4": "#0B3C5D", "M5": "#56B4E9", "M6": "#0E8C7A", "M7": "#E8A317", "OR": "#000000"}

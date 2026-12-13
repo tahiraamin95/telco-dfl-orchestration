@@ -1,4 +1,4 @@
-""": analysis variant switch.
+"""analysis variant switch.
 
 S2_M5_VARIANT unset -> the analysis fixed in advance, unchanged (original M5).
 S2_M5_VARIANT=m5m -> the matched accuracy head M5m replaces M5 everywhere (rows of closed_loop_*_m5m.csv and their

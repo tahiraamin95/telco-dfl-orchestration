@@ -1,0 +1,8 @@
+{
+ "device": "cpu (shared with a GPU job)",
+ "demand_median_s": 0.04335641860961914,
+ "demand_max_s": 0.058997392654418945,
+ "pv_median_s": 0.5610991716384888,
+ "pv_max_s": 0.615196943283081,
+ "reps": 10
+}

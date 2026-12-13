@@ -1,4 +1,4 @@
-"""Tail / per-step secondary analyses.
+"""Tail / per-step secondary analyses (fixed in advance: ).
 Written before any per-step result existed.
 Usage: s2ft_tail.py pilot -> fold 6 only, outputs results_v2/step2_tail_*
        s2ft_tail.py all -> folds 6, 4, 2 pooled, outputs results_v2/step3_tail_*

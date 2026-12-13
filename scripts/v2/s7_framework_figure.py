@@ -1,7 +1,7 @@
 """Fig. 1: framework overview (v2 paper).
 
 Drawn in millimetres at final size: 177.5 mm (IEEE Access text width) x 77 mm.
-Writes figures/fig_framework.{pdf,svg,png} in figures/.
+Writes figures/fig_framework.{pdf,svg,png} in the LaTeX template folder.
 Run: CUDA_VISIBLE_DEVICES="".venv/Scripts/python.exe scripts/v2/s7_framework_figure.py
 At the end every registered label is checked to lie inside its box.
 """
@@ -13,8 +13,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Circle, Polygon,
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "figures"
-OUT.mkdir(exist_ok=True)
+OUT = ROOT / "ACCESS_latex_template_20260513-1-1" / "ACCESS_latex_template_20260513" / "figures"
 
 W, H = 177.5, 77.0
 NAVY, AMBER, GREY, TEAL = "#0B3C5D", "#E8A317", "#7A8691", "#0E8C7A"
@@ -235,8 +234,7 @@ txt((HX0 + HX1) / 2, 39.6, "trained on forecast loss", box=ab, size=FS_S, color=
 db = rbox(HX0, 21.5, HX1, 34.0, fc="#E3F3F0", ec=TEAL, lw=1.0)
 txt((HX0 + HX1) / 2, 30.6, "Decision-focused head", box=db, size=FS, weight="bold", color=TEAL)
 txt((HX0 + HX1) / 2, 27.2, "trained on decision cost", box=db, size=FS_S, color=SUB)
-txt((HX0 + HX1) / 2 + 3.6, 24.0, "+ forecast loss", box=db, size=FS_S, color=SUB, ha="right")
-txt((HX0 + HX1) / 2 + 4.6, 24.0, "(ours)", box=db, size=FS_S, color=TEAL, weight="bold", ha="left")
+txt((HX0 + HX1) / 2, 24.0, "+ forecast loss", box=db, size=FS_S, color=SUB)
 
 # ------------------------------------------------------------------ panel 2: planner
 QX0, QX1 = 67.0, 112.0
